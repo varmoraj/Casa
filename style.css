@@ -221,3 +221,36 @@ footer .logo:hover{letter-spacing:.02em}
 @media(max-width:680px){
   .video-gallery,.inspiration-video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
 }
+
+
+/* Final responsive video columns: force four cards on desktop */
+.inspiration-video-grid{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:18px!important;
+  align-items:start;
+}
+.inspiration-video-grid>article{
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  align-items:stretch!important;
+}
+.inspiration-video-grid video{
+  display:block;
+  width:100%!important;
+  height:auto!important;
+  max-width:100%!important;
+  max-height:68vh;
+  aspect-ratio:auto!important;
+  object-fit:contain;
+}
+@media(max-width:1100px){
+  .inspiration-video-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+}
+@media(max-width:700px){
+  .inspiration-video-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;}
+}
+@media(max-width:420px){
+  .inspiration-video-grid{grid-template-columns:1fr!important;}
+}
