@@ -106,3 +106,39 @@ loadVideos();
   try{sessionStorage.setItem("casaHelpDismissed","1");}catch(e){}
  });
 })();
+
+
+// Quick navigation between the image and video collections.
+(function initCollectionNavigation(){
+ const floating=document.querySelector(".collection-float-nav");
+ const targets=[...document.querySelectorAll("[data-collection-target]")];
+ const collection=document.querySelector("#collection");
+ const videos=document.querySelector("#videos");
+ if(!floating||!collection||!videos)return;
+ const updateCounts=()=>{
+  const imageCount=(document.querySelector("#count")?.textContent.match(/^\s*(\d+)/)||[])[1]||"96";
+  const videoCount=(document.querySelector("#video-count")?.textContent.match(/^\s*(\d+)/)||[])[1]||"3";
+  ["switch-image-count","float-image-count"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=imageCount;});
+  ["switch-video-count","float-video-count"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=videoCount;});
+ };
+ const setActive=id=>targets.forEach(link=>link.classList.toggle("is-active",link.dataset.collectionTarget===id));
+ targets.forEach(link=>link.addEventListener("click",event=>{
+  const target=document.getElementById(link.dataset.collectionTarget);
+  if(!target)return;
+  event.preventDefault();
+  target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  setActive(link.dataset.collectionTarget);
+ }));
+ const sectionObserver=new IntersectionObserver(entries=>{
+  const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+  if(visible)setActive(visible.target.id);
+ },{rootMargin:"-20% 0px -55% 0px",threshold:[0,.1,.25,.5]});
+ sectionObserver.observe(collection);sectionObserver.observe(videos);
+ const visibilityObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>floating.classList.toggle("is-visible",entry.isIntersecting));
+ },{threshold:0});
+ visibilityObserver.observe(collection);
+ updateCounts();
+ new MutationObserver(updateCounts).observe(document.querySelector("#count"),{childList:true,characterData:true,subtree:true});
+ new MutationObserver(updateCounts).observe(document.querySelector("#video-count"),{childList:true,characterData:true,subtree:true});
+})();
