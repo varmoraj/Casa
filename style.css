@@ -190,3 +190,34 @@ footer .logo:hover{letter-spacing:.02em}
   background:transparent;
   margin-inline:auto;
 }
+
+
+/* Compact multi-column video gallery: portrait clips sit 4 across on wide screens */
+.video-gallery,
+.inspiration-video-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:start;
+  gap:18px;
+}
+.video-card,
+.inspiration-video-grid>article{
+  width:100%;
+  min-width:0;
+  align-items:stretch;
+}
+.video-card video,
+.inspiration-video-grid video{
+  width:100%;
+  height:auto;
+  max-width:100%;
+  max-height:68vh;
+  object-fit:contain;
+  background:transparent;
+}
+@media(max-width:1050px){
+  .video-gallery,.inspiration-video-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media(max-width:680px){
+  .video-gallery,.inspiration-video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+}
