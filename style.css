@@ -85,3 +85,14 @@ footer .logo:hover{letter-spacing:.02em}
 #contact-phones p a:first-child{white-space:nowrap}
 #contact-phones p a:last-child{white-space:nowrap;font-size:10px;color:#c5c0b5}
 @media(max-width:760px){.header-instagram{margin-left:auto;margin-right:10px;width:30px;height:30px}.enquire{margin-left:0!important;margin-right:14px!important}}
+
+
+/* CASA video showcase */
+.videos{padding:92px 5.5% 105px;background:var(--paper)}
+.videos .section-head{margin-bottom:24px}
+.video-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.video-card{min-width:0}
+.video-card video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#171713}
+.video-title{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 0}
+.video-empty{grid-column:1/-1;text-align:center;padding:42px 15px;color:var(--muted);font-size:12px;line-height:1.8}
+@media(max-width:760px){.videos{padding:65px 5% 75px}.video-gallery{grid-template-columns:1fr;gap:26px}.videos .section-head{margin-bottom:18px}}
