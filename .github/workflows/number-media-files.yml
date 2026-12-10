@@ -9,6 +9,7 @@ on:
       - "inspiration-media/**"
       - "inspiration-videos/**"
       - ".github/workflows/number-media-files.yml"
+      - "scripts/generate_media_manifests.py"
   workflow_dispatch:
 
 permissions:
