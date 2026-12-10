@@ -6,8 +6,8 @@ ROOT = pathlib.Path(".")
 MEDIA = ROOT / "media"
 OUTPUT = ROOT / "data" / "furniture-categories.json"
 API_KEY = os.environ.get("GEMINI_API_KEY", "")
-MODEL = "gemini-2.5-flash-lite"
-SUPPORTED = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+MODEL = "gemini-3.5-flash-lite"
+SUPPORTED = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
 CATEGORIES = [
     "Beds", "Sofas", "Tables", "Chairs", "Wardrobes",
     "TV Units", "Cabinets & Storage", "Dining Furniture",
@@ -36,7 +36,7 @@ def call_gemini(path):
             {"text": PROMPT},
             {"inline_data": {"mime_type": mime, "data": encoded}}
         ]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1}
+        "generationConfig": {"responseMimeType": "application/json"}
     }
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={API_KEY}"
     request = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
