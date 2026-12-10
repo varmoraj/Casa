@@ -73,7 +73,7 @@ async function loadVideos(){
   });
  }catch(error){
   videoCount.textContent="CASA VIDEOS";
-  videoGallery.innerHTML='<p class="video-empty">Create a folder named videos in the main repository and add your video files.</p>';
+  videoGallery.innerHTML='<p class="video-empty">The videos folder is already set up. The gallery could not load it right now. Please refresh the page in a moment.</p>';
  }
 }
 loadVideos();
