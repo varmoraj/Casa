@@ -76,3 +76,32 @@ async function loadVideos(){
  }
 }
 loadVideos();
+
+
+// Discreet, non-blocking visitor assistance prompt.
+(function initHelpWidget(){
+ const widget=document.querySelector("#help-widget");
+ const teaser=document.querySelector("#help-teaser");
+ const panel=document.querySelector("#help-panel");
+ const close=document.querySelector("#help-close");
+ const dismiss=document.querySelector("#help-dismiss");
+ if(!widget||!teaser||!panel)return;
+ let dismissed=false;
+ try{dismissed=sessionStorage.getItem("casaHelpDismissed")==="1";}catch(e){}
+ if(dismissed){widget.hidden=true;return;}
+ window.setTimeout(()=>widget.classList.add("help-visible"),18000);
+ teaser.addEventListener("click",event=>{
+  if(event.target===dismiss)return;
+  const opening=panel.hidden;
+  panel.hidden=!opening;
+  teaser.setAttribute("aria-expanded",String(opening));
+  widget.classList.toggle("help-open",opening);
+ });
+ close.addEventListener("click",()=>{
+  panel.hidden=true;teaser.setAttribute("aria-expanded","false");widget.classList.remove("help-open");
+ });
+ dismiss.addEventListener("click",event=>{
+  event.stopPropagation();widget.hidden=true;
+  try{sessionStorage.setItem("casaHelpDismissed","1");}catch(e){}
+ });
+})();
