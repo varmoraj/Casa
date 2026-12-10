@@ -50,8 +50,8 @@ def call_gemini(path):
             return sorted({x for x in labels if x in CATEGORIES})
         except urllib.error.HTTPError as error:
             detail = error.read().decode(errors="replace")[:1200]
-            if error.code == 429 and attempt < 4:
-                wait = 15 * (attempt + 1)
+            if error.code in (429, 500, 502, 503, 504) and attempt < 4:
+                wait = 20 * (attempt + 1)
                 print(f"Rate limit reached; waiting {wait}s")
                 time.sleep(wait)
                 continue
