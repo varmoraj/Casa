@@ -62,7 +62,7 @@ async function loadVideos(){
   videoGallery.replaceChildren();
   videoCount.textContent=videos.length+" VIDEOS";
   if(!videos.length){videoGallery.innerHTML='<p class="video-empty">Add MP4, MOV or WebM files to the videos folder in GitHub. They will appear here automatically.</p>';return;}
-  videos.forEach(file=>{
+  videos.forEach((file,index)=>{
    const card=document.createElement("article");card.className="video-card";
    const serial=document.createElement("span");serial.className="media-serial";serial.textContent=(file.name.match(/^([0-9]{3})\\s/)||[])[1]||String(index+1).padStart(3,"0");
    const player=document.createElement("video");player.controls=true;player.playsInline=true;player.preload="metadata";player.poster="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/video-thumbnails/"+encodeURIComponent(file.name.replace(/\\.[^.]+$/,""))+".webp";player.src=file.download_url;player.setAttribute("aria-label",file.name);
