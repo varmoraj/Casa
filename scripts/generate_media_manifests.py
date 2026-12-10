@@ -26,5 +26,5 @@ for folder, extensions in FOLDERS.items():
                 })
     output = Path("data") / f"{folder}-manifest.json"
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps({"version": 1, "folder": folder, "files": files}, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output.write_text(json.dumps({"version": 1, "folder": folder, "files": files}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{folder}: {len(files)} files -> {output}")
