@@ -47,7 +47,7 @@ async function loadInspirationImages(){
  catch(error){gallery.innerHTML='<p class="inspiration-empty">Could not load the inspiration-media folder. Please check the GitHub folder.</p>';count.textContent="DESIGN REFERENCES";}
 }
 async function loadInspirationVideos(){
- try{inspirationVideos=(await listFiles("inspiration-videos")).filter(file=>/\.(mp4|webm|ogg|mov)$/i.test(file.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));const response=await fetch("data/inspiration-video-categories.json",{cache:"no-store"});if(response.ok){const data=await response.json();videoCategories=data.images||{};}renderInspirationVideos();}
+ try{inspirationVideos=(await listFiles("inspiration-videos")).filter(file=>/\.(mp4|webm|ogg|mov)$/i.test(file.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));const response=await fetch("data/inspiration-video-categories.json",{cache:"no-store"});if(response.ok){const data=await response.json();videoCategories=data.images||{};}updateInspirationTotals();renderInspirationCategories();renderInspirationVideos();}
  catch(error){const grid=document.querySelector("#inspiration-video-grid");grid.innerHTML='<p class="inspiration-empty">Could not load the inspiration-videos folder. Please check the GitHub folder.</p>';}
 }
 setupInspirationSwitch();
