@@ -133,7 +133,7 @@ loadVideos();
  },{rootMargin:"-20% 0px -55% 0px",threshold:[0,.1,.25,.5]});
  sectionObserver.observe(collection);sectionObserver.observe(videos);
  const visibilityObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>floating.classList.toggle("is-visible",entry.isIntersecting));
+  entries.forEach(entry=>floating.classList.toggle("is-hidden",!entry.isIntersecting));
  },{threshold:0});
  visibilityObserver.observe(collection);
  updateCounts();
