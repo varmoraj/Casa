@@ -58,37 +58,47 @@ def call_gemini(path):
             raise RuntimeError(f"Gemini API error {error.code}: {detail}") from error
     raise RuntimeError("Gemini request failed after retries")
 
-def main():
-    if not API_KEY:
-        raise SystemExit("GEMINI_API_KEY secret is missing. Add it in GitHub repository Actions secrets.")
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+def classify_folder(folder, output):
+    output.parent.mkdir(parents=True, exist_ok=True)
     old = {"images": {}}
-    if OUTPUT.exists():
+    if output.exists():
         try:
-            old = json.loads(OUTPUT.read_text(encoding="utf-8"))
+            old = json.loads(output.read_text(encoding="utf-8"))
         except Exception:
-            print("Existing category JSON was unreadable; rebuilding it.")
+            print(f"Existing category JSON was unreadable: {output}")
     previous = old.get("images", {})
     current = {}
-    files = sorted((p for p in MEDIA.iterdir() if p.is_file() and p.suffix.lower() in SUPPORTED),
-                   key=lambda p: p.name.lower())
+    files = sorted((p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in SUPPORTED),
+                   key=lambda p: p.name.lower()) if folder.exists() else []
+    changed = 0
     for index, path in enumerate(files, 1):
         sha = digest(path)
         cached = previous.get(path.name, {})
         if cached.get("sha256") == sha and isinstance(cached.get("categories"), list):
             current[path.name] = cached
             continue
-        print(f"[{index}/{len(files)}] Classifying {path.name}")
+        print(f"[{index}/{len(files)}] Classifying {folder}/{path.name}")
         labels = call_gemini(path)
         current[path.name] = {"sha256": sha, "categories": labels}
-        # Stay comfortably below typical free-tier per-minute request limits.
+        changed += 1
         time.sleep(6.5)
     removed = sorted(set(previous) - set(current))
     if removed:
-        print("Removed stale entries:", ", ".join(removed))
+        print(f"Removed {len(removed)} stale entries from {output}")
     data = {"model": MODEL, "categories": CATEGORIES, "images": current}
-    OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Saved labels for {len(current)} images; newly classified {sum(1 for n in current if n not in previous or current[n] != previous.get(n))}.")
+    output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    print(f"{folder}: saved {len(current)} labels; newly classified {changed}.")
+
+def main():
+    if not API_KEY:
+        raise SystemExit("GEMINI_API_KEY secret is missing. Add it in GitHub repository Actions secrets.")
+    jobs = [
+        (ROOT / "media", ROOT / "data" / "furniture-categories.json"),
+        (ROOT / "inspiration-media", ROOT / "data" / "inspiration-categories.json"),
+        (ROOT / "inspiration-video-thumbnails", ROOT / "data" / "inspiration-video-categories.json"),
+    ]
+    for folder, output in jobs:
+        classify_folder(folder, output)
 
 if __name__ == "__main__":
     main()
