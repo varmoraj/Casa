@@ -119,7 +119,7 @@ loadVideos();
  const videos=document.querySelector("#videos");
  if(!floating||!collection||!videos)return;
  const updateCounts=()=>{
-  const imageCount=(document.querySelector("#count")?.textContent.match(/^\s*(\d+)/)||[])[1]||"96";
+  const imageCount=String(allImages.length||((document.querySelector("#count")?.textContent.match(/^\s*(\d+)/)||[])[1]||"0"));
   const videoCount=(document.querySelector("#video-count")?.textContent.match(/^\s*(\d+)/)||[])[1]||"3";
   ["switch-image-count","float-image-count"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=imageCount;});
   ["switch-video-count","float-video-count"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=videoCount;});
