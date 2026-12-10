@@ -1,14 +1,12 @@
 name: AI furniture photo categorization
 
 on:
-  push:
+  workflow_run:
+    workflows:
+      - Number uploaded media files
+      - Generate video thumbnails
+    types: [completed]
     branches: [main]
-    paths:
-      - "media/**"
-      - "inspiration-media/**"
-      - "inspiration-video-thumbnails/**"
-      - "scripts/classify_furniture.py"
-      - ".github/workflows/classify-furniture-images.yml"
   schedule:
     - cron: "30 2 * * *"
   workflow_dispatch:
@@ -28,6 +26,7 @@ jobs:
       - name: Check out CASA
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
       - name: Set up Python
