@@ -17,12 +17,24 @@ const lightboxImg=lightbox.querySelector("img");
 lightbox.querySelector("button").addEventListener("click",()=>lightbox.classList.remove("open"));
 lightbox.addEventListener("click",event=>{if(event.target===lightbox)lightbox.classList.remove("open");});
 document.addEventListener("keydown",event=>{if(event.key==="Escape")lightbox.classList.remove("open");});
+function setupInspirationFloatingNav(){
+ const floating=document.querySelector(".inspiration-float-nav");
+ const sections=[document.querySelector("#inspiration-images"),document.querySelector("#inspiration-videos")];
+ const links=[...floating.querySelectorAll("[data-inspiration-float]")];
+ const setActive=target=>links.forEach(link=>link.classList.toggle("is-active",link.dataset.inspirationFloat===target));
+ links.forEach(link=>link.addEventListener("click",event=>{event.preventDefault();const target=document.getElementById(link.dataset.inspirationFloat==="images"?"inspiration-images":"inspiration-videos");target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});setActive(link.dataset.inspirationFloat);}));
+ const visible=new Set();
+ const visibilityObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)visible.add(entry.target);else visible.delete(entry.target);});floating.classList.toggle("is-hidden",visible.size===0);},{threshold:0,rootMargin:"-5% 0px -5% 0px"});
+ sections.forEach(section=>visibilityObserver.observe(section));
+ const activeObserver=new IntersectionObserver(entries=>{const current=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(current)setActive(current.target.id==="inspiration-images"?"images":"videos");},{rootMargin:"-20% 0px -55% 0px",threshold:[0,.1,.25,.5]});
+ sections.forEach(section=>activeObserver.observe(section));
+}
 function setupInspirationSwitch(){
  const capsule=document.querySelector(".inspiration-switch");
  const links=[...capsule.querySelectorAll("[data-inspiration-target]")];
  links.forEach(link=>link.addEventListener("click",event=>{event.preventDefault();activeMedia=link.dataset.inspirationTarget;links.forEach(item=>item.classList.toggle("is-active",item===link));document.querySelector(activeMedia==="images"?"#inspiration-images":"#inspiration-videos").scrollIntoView({behavior:"smooth",block:"start"});renderInspirationCategories();}));
 }
-function updateInspirationTotals(){const imageTotal=document.querySelector("#inspiration-image-total"),videoTotal=document.querySelector("#inspiration-video-total");if(imageTotal)imageTotal.textContent=inspirationImages.length;if(videoTotal)videoTotal.textContent=inspirationVideos.length;}
+function updateInspirationTotals(){const imageTotal=document.querySelector("#inspiration-image-total"),videoTotal=document.querySelector("#inspiration-video-total");if(imageTotal)imageTotal.textContent=inspirationImages.length;if(videoTotal)videoTotal.textContent=inspirationVideos.length;const floatImages=document.querySelector("#float-inspiration-image-count"),floatVideos=document.querySelector("#float-inspiration-video-count");if(floatImages)floatImages.textContent=inspirationImages.length;if(floatVideos)floatVideos.textContent=inspirationVideos.length;}
 function renderInspirationCategories(){
  const host=document.querySelector("#inspiration-category-filters");if(!host)return;
  host.replaceChildren();
@@ -50,5 +62,5 @@ async function loadInspirationVideos(){
  try{inspirationVideos=(await listFiles("inspiration-videos")).filter(file=>/\.(mp4|webm|ogg|mov)$/i.test(file.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));const response=await fetch("data/inspiration-video-categories.json",{cache:"no-store"});if(response.ok){const data=await response.json();videoCategories=data.images||{};}updateInspirationTotals();renderInspirationCategories();renderInspirationVideos();}
  catch(error){const grid=document.querySelector("#inspiration-video-grid");grid.innerHTML='<p class="inspiration-empty">Could not load the inspiration-videos folder. Please check the GitHub folder.</p>';}
 }
-setupInspirationSwitch();
+setupInspirationSwitch();setupInspirationFloatingNav();
 loadInspirationImages();loadInspirationVideos();
