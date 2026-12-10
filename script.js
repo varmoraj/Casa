@@ -23,12 +23,12 @@ async function loadGallery(){
   const response=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+FOLDER,{headers:{Accept:"application/vnd.github+json"}});
   if(!response.ok)throw new Error("folder");
   const files=await response.json();
-  images=files.filter(f=>f.type==="file"&&/\.(jpe?g|png|webp|gif|avif)$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));
+  images=files.filter(f=>f.type==="file").sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));
   const heroFrame=document.querySelector("#hero-image-frame");
   if(images.length&&heroFrame){const heroImg=document.createElement("img");heroImg.src=images[0].download_url;heroImg.alt="CASA furniture showcase";heroImg.fetchPriority="high";heroFrame.appendChild(heroImg);}
   gallery.innerHTML="";
   count.textContent=images.length+" IMAGES IN THE COLLECTION";
-  if(!images.length){gallery.innerHTML='<div class="loading">Your collection is ready for its first image.<br><br>Add any JPG, PNG, WEBP, GIF or AVIF files to the media folder in GitHub.</div>';return;}
+  if(!images.length){gallery.innerHTML='<div class="loading">Your collection is ready for its first image.<br><br>Add image files in any format supported by your browser to the media folder in GitHub.</div>';return;}
   images.forEach((item,index)=>{
    const button=document.createElement("button");button.className="gallery-card";button.type="button";button.style.animationDelay=Math.min(index*55,550)+"ms";
    const img=document.createElement("img");img.src=item.download_url;img.alt=item.name.replace(/[-_]/g," ").replace(/\.[^.]+$/,"");img.loading="lazy";img.decoding="async";
