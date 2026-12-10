@@ -23,6 +23,7 @@ function setupInspirationFloatingNav(){
   activeMedia=target;
   document.querySelectorAll("[data-inspiration-target]").forEach(link=>link.classList.toggle("is-active",link.dataset.inspirationTarget===target));
   renderInspirationCategories();
+  if(target==="images")renderInspirationImages();else renderInspirationVideos();
  };
  links.forEach(link=>link.addEventListener("click",event=>{
   event.preventDefault();
@@ -51,7 +52,7 @@ function setupInspirationFloatingNav(){
 function setupInspirationSwitch(){
  const capsule=document.querySelector(".inspiration-switch");
  const links=[...capsule.querySelectorAll("[data-inspiration-target]")];
- links.forEach(link=>link.addEventListener("click",event=>{event.preventDefault();activeMedia=link.dataset.inspirationTarget;links.forEach(item=>item.classList.toggle("is-active",item===link));document.querySelector(activeMedia==="images"?"#inspiration-images":"#inspiration-videos").scrollIntoView({behavior:"smooth",block:"start"});renderInspirationCategories();}));
+ links.forEach(link=>link.addEventListener("click",event=>{event.preventDefault();activeMedia=link.dataset.inspirationTarget;links.forEach(item=>item.classList.toggle("is-active",item===link));document.querySelector(activeMedia==="images"?"#inspiration-images":"#inspiration-videos").scrollIntoView({behavior:"smooth",block:"start"});renderInspirationCategories();if(activeMedia==="images")renderInspirationImages();else renderInspirationVideos();}));
 }
 function updateInspirationTotals(){const imageTotal=document.querySelector("#inspiration-image-total"),videoTotal=document.querySelector("#inspiration-video-total");if(imageTotal)imageTotal.textContent=inspirationImages.length;if(videoTotal)videoTotal.textContent=inspirationVideos.length;const floatImages=document.querySelector("#float-inspiration-image-count"),floatVideos=document.querySelector("#float-inspiration-video-count");if(floatImages)floatImages.textContent=inspirationImages.length;if(floatVideos)floatVideos.textContent=inspirationVideos.length;}
 function renderInspirationCategories(){
