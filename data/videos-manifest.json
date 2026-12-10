@@ -1,5 +1,18 @@
 {
   "version": 1,
   "folder": "videos",
-  "files": []
+  "files": [
+    {
+      "name": "001 IMG_9331.MOV",
+      "url": "https://raw.githubusercontent.com/varmoraj/Casa/main/videos/001%20IMG_9331.MOV"
+    },
+    {
+      "name": "002 IMG_9341.MOV",
+      "url": "https://raw.githubusercontent.com/varmoraj/Casa/main/videos/002%20IMG_9341.MOV"
+    },
+    {
+      "name": "003 IMG_9409.MOV",
+      "url": "https://raw.githubusercontent.com/varmoraj/Casa/main/videos/003%20IMG_9409.MOV"
+    }
+  ]
 }
