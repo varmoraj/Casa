@@ -88,9 +88,7 @@ loadVideos();
  const dismiss=document.querySelector("#help-dismiss");
  if(!widget||!teaser||!panel)return;
  let dismissed=false;
- try{dismissed=sessionStorage.getItem("casaHelpDismissed")==="1";}catch(e){}
- if(dismissed){widget.hidden=true;return;}
- window.setTimeout(()=>widget.classList.add("help-visible"),3000);
+ window.setTimeout(()=>{if(!dismissed)widget.classList.add("help-visible");},3000);
  teaser.addEventListener("click",event=>{
   if(event.target===dismiss)return;
   const opening=panel.hidden;
