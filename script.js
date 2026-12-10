@@ -36,7 +36,6 @@ async function loadGallery(){
   });
   const revealObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target);}})},{threshold:.08,rootMargin:"0px 0px 70px 0px"});
   gallery.querySelectorAll(".gallery-card").forEach((card,index)=>{card.style.transitionDelay=(index%6)*65+"ms";revealObserver.observe(card);});
-  message.textContent="New images added to the GitHub media folder appear here automatically.";
  }catch(e){gallery.innerHTML='<div class="loading">Create a folder named media in this repository and add your images.<br><br>No special filenames are needed.</div>';count.textContent="YOUR COLLECTION";}
 }
 function openImage(i){current=i;boxImg.src=images[i].download_url;boxImg.alt=images[i].name;box.querySelector("small").textContent=(i+1)+" / "+images.length;box.classList.add("open");document.body.style.overflow="hidden";}
