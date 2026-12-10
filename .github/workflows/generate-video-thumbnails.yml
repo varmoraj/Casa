@@ -48,7 +48,11 @@ jobs:
               local duration
               local seek
               filename="$(basename "$video")"
-              output="$output_dir/${filename%.*}.webp"
+              thumbnail_name="$filename"
+              if [[ "$thumbnail_name" =~ ^[0-9]{3}[[:space:]] ]]; then
+                thumbnail_name="${thumbnail_name:4}"
+              fi
+              output="$output_dir/${thumbnail_name%.*}.webp"
               duration="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$video" 2>/dev/null || echo 0)"
               seek="$(awk -v d="$duration" 'BEGIN { s=d*0.20; if (s>3) s=3; if (s<0.1) s=0.1; printf "%.2f",s }')"
               echo "Creating thumbnail: $output (at ${seek}s)"
