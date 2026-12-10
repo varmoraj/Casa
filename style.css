@@ -162,3 +162,14 @@ footer .logo:hover{letter-spacing:.02em}
   background:transparent;
   max-height: min(78vh, 760px);
 }
+
+
+/* Preserve portrait and landscape video proportions without side letterboxing */
+.video-card video,
+.inspiration-video-grid video{
+  width:100%;
+  height:auto;
+  aspect-ratio:auto;
+  object-fit:contain;
+  background:transparent;
+}
