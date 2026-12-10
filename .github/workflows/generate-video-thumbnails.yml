@@ -13,8 +13,9 @@ permissions:
   contents: write
 
 concurrency:
-  group: casa-video-thumbnails
+  group: casa-media-automation
   cancel-in-progress: false
+  queue: max
 
 jobs:
   thumbnails:
@@ -68,5 +69,7 @@ jobs:
             echo "No thumbnail changes to commit."
           else
             git commit -m "Generate video thumbnails"
-            git push
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
           fi
