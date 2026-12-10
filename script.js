@@ -2,6 +2,21 @@ const OWNER="varmoraj",REPO="Casa",FOLDER="media";
 const gallery=document.querySelector("#gallery"),message=document.querySelector("#message"),count=document.querySelector("#count"),box=document.querySelector("#lightbox"),boxImg=box.querySelector("img");
 let images=[],current=0;
 document.querySelector("#year").textContent=new Date().getFullYear();
+function renderContact(){
+ const details=window.CASA_CONTACT;
+ if(!details)return;
+ const phones=document.querySelector("#contact-phones");
+ details.phones.forEach(phone=>{
+  const line=document.createElement("p");
+  const call=document.createElement("a");call.href="tel:"+phone.replace(/[^+0-9]/g,"");call.textContent=phone;
+  const wa=document.createElement("a");wa.href="https://wa.me/"+phone.replace(/\\D/g,"");wa.textContent="WhatsApp ↗";wa.target="_blank";wa.rel="noopener";
+  line.append(call,document.createTextNode(" · "),wa);phones.appendChild(line);
+ });
+ const email=document.querySelector("#contact-email");const mail=document.createElement("a");mail.href="mailto:"+details.email;mail.textContent=details.email;email.appendChild(mail);
+ document.querySelector("#contact-address").textContent=details.address;
+ const map=document.querySelector("#contact-map");map.href=details.map;
+}
+renderContact();
 async function loadGallery(){
  try{
   const response=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+FOLDER,{headers:{Accept:"application/vnd.github+json"}});
