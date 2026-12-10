@@ -285,3 +285,10 @@ footer .logo:hover{letter-spacing:.02em}
  .collection-float-nav{bottom:14px;padding:10px 17px;gap:16px}
 }
 @media(prefers-reduced-motion:reduce){.collection-float-nav,.collection-switch-link{transition:none}}
+
+
+/* CASA AI-powered furniture category filters */
+.category-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.category-filter{appearance:none;border:1px solid rgba(37,37,31,.2);background:transparent;color:#77776f;padding:8px 12px;font:500 9px "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.category-filter:hover,.category-filter.is-active{background:#25251f;border-color:#25251f;color:#f4f1eb}
+@media(max-width:760px){.category-filters{gap:6px;margin-bottom:16px}.category-filter{padding:8px 10px;font-size:8px}}
