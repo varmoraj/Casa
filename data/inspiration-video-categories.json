@@ -1,0 +1,18 @@
+{
+  "model": "gemini-2.5-flash-lite",
+  "categories": [
+    "Beds",
+    "Sofas",
+    "Tables",
+    "Chairs",
+    "Wardrobes",
+    "TV Units",
+    "Cabinets & Storage",
+    "Dining Furniture",
+    "Office Furniture",
+    "Bedroom Furniture",
+    "Living Room Furniture",
+    "Other"
+  ],
+  "images": {}
+}
