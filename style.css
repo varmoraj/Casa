@@ -73,3 +73,15 @@ footer .logo:hover{letter-spacing:.02em}
 .footer-instagram{font-size:8px;letter-spacing:.16em;color:#f2eee6}
 .footer-instagram:hover{color:#c7a17d}
 @media(max-width:760px){.contact-grid{grid-template-columns:1fr}.footer-instagram{margin-right:auto}}
+
+
+/* Header Instagram shortcut + robust contact phone visibility */
+.header-instagram{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;color:var(--ink);transition:color .25s,transform .25s}
+.header-instagram:hover{color:var(--accent);transform:translateY(-2px)}
+.header-instagram svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.header-instagram .ig-dot{fill:currentColor;stroke:none}
+#contact-phones{display:flex;flex-direction:column;gap:8px}
+#contact-phones p{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;margin:0;min-width:0}
+#contact-phones p a:first-child{white-space:nowrap}
+#contact-phones p a:last-child{white-space:nowrap;font-size:10px;color:#c5c0b5}
+@media(max-width:760px){.header-instagram{margin-left:auto;margin-right:10px;width:30px;height:30px}.enquire{margin-left:0!important;margin-right:14px!important}}
