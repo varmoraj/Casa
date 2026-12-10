@@ -20,10 +20,10 @@ function renderContact(){
 renderContact();
 async function loadGallery(){
  try{
-  const response=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+FOLDER,{headers:{Accept:"application/vnd.github+json"}});
-  if(!response.ok)throw new Error("folder");
-  const files=await response.json();
-  allImages=files.filter(f=>f.type==="file"&&/\.(jpe?g|png|webp|gif|avif)$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));
+  const response=await fetch("data/media-manifest.json?v=1",{cache:"no-store"});
+  if(!response.ok)throw new Error("media manifest unavailable");
+  const manifest=await response.json();
+  allImages=(manifest.files||[]).map(file=>({name:file.name,download_url:file.url}));
   try{const categoryResponse=await fetch("data/furniture-categories.json",{cache:"no-store"});if(categoryResponse.ok){const categoryJson=await categoryResponse.json();categoryData=categoryJson.images||{};}}catch(categoryError){console.warn("Furniture categories are not available yet.",categoryError);}
   renderCategoryFilters();
   applyCategoryFilter("ALL");
@@ -61,10 +61,10 @@ async function loadVideos(){
  const videoCount=document.querySelector("#video-count");
  if(!videoGallery)return;
  try{
-  const response=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/videos",{headers:{Accept:"application/vnd.github+json"}});
-  if(!response.ok)throw new Error("videos folder");
-  const files=await response.json();
-  const videos=files.filter(file=>file.type==="file"&&/\.(mp4|webm|ogg|mov)$/i.test(file.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));
+  const response=await fetch("data/videos-manifest.json?v=1",{cache:"no-store"});
+  if(!response.ok)throw new Error("video manifest unavailable");
+  const manifest=await response.json();
+  const videos=(manifest.files||[]).map(file=>({name:file.name,download_url:file.url}));
   videoGallery.replaceChildren();
   videoCount.textContent=videos.length+" VIDEOS";
   if(!videos.length){videoGallery.innerHTML='<p class="video-empty">Add MP4, MOV or WebM files to the videos folder in GitHub. They will appear here automatically.</p>';return;}
