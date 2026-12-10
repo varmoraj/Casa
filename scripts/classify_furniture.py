@@ -86,7 +86,7 @@ def classify_folder(folder, output):
     if removed:
         print(f"Removed {len(removed)} stale entries from {output}")
     data = {"model": MODEL, "categories": CATEGORIES, "images": current}
-    output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{folder}: saved {len(current)} labels; newly classified {changed}.")
 
 def main():
