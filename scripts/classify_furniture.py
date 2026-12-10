@@ -7,6 +7,9 @@ MEDIA = ROOT / "media"
 OUTPUT = ROOT / "data" / "furniture-categories.json"
 API_KEY = os.environ.get("GEMINI_API_KEY", "")
 MODEL = "gemini-3.5-flash-lite"
+BATCH_SIZE = 5
+REQUEST_GAP_SECONDS = 12
+BATCH_GAP_SECONDS = 30
 SUPPORTED = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
 CATEGORIES = [
     "Beds", "Sofas", "Tables", "Chairs", "Wardrobes",
@@ -42,7 +45,7 @@ def call_gemini(path):
     request = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
     for attempt in range(5):
         try:
-            with urllib.request.urlopen(request, timeout=90) as response:
+            with urllib.request.urlopen(request, timeout=120) as response:
                 result = json.loads(response.read().decode())
             text = result["candidates"][0]["content"]["parts"][0]["text"]
             parsed = json.loads(text)
@@ -51,7 +54,7 @@ def call_gemini(path):
         except urllib.error.HTTPError as error:
             detail = error.read().decode(errors="replace")[:1200]
             if error.code in (429, 500, 502, 503, 504) and attempt < 4:
-                wait = 20 * (attempt + 1)
+                wait = 60 * (attempt + 1)
                 print(f"Rate limit reached; waiting {wait}s")
                 time.sleep(wait)
                 continue
@@ -68,26 +71,61 @@ def classify_folder(folder, output):
             print(f"Existing category JSON was unreadable: {output}")
     previous = old.get("images", {})
     current = {}
-    files = sorted((p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in SUPPORTED),
-                   key=lambda p: p.name.lower()) if folder.exists() else []
+    errors = {}
+    files = sorted(
+        (p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in SUPPORTED),
+        key=lambda p: p.name.lower()
+    ) if folder.exists() else []
+
+    def save_checkpoint():
+        data = {
+            "model": MODEL,
+            "batch_size": BATCH_SIZE,
+            "categories": CATEGORIES,
+            "images": current,
+            "errors": errors,
+        }
+        output.write_text(
+            json.dumps(data, ensure_ascii=False, indent=2) + "\\n",
+            encoding="utf-8"
+        )
+
     changed = 0
-    for index, path in enumerate(files, 1):
-        sha = digest(path)
-        cached = previous.get(path.name, {})
-        if cached.get("sha256") == sha and isinstance(cached.get("categories"), list):
-            current[path.name] = cached
-            continue
-        print(f"[{index}/{len(files)}] Classifying {folder}/{path.name}")
-        labels = call_gemini(path)
-        current[path.name] = {"sha256": sha, "categories": labels}
-        changed += 1
-        time.sleep(6.5)
-    removed = sorted(set(previous) - set(current))
+    batches = [files[i:i + BATCH_SIZE] for i in range(0, len(files), BATCH_SIZE)]
+    print(f"{folder}: {len(files)} images in {len(batches)} batches of up to {BATCH_SIZE}.")
+
+    for batch_number, batch in enumerate(batches, 1):
+        print(f"Starting batch {batch_number}/{len(batches)} ({len(batch)} images)")
+        for path in batch:
+            sha = digest(path)
+            cached = previous.get(path.name, {})
+            if cached.get("sha256") == sha and isinstance(cached.get("categories"), list):
+                current[path.name] = cached
+                continue
+
+            print(f"Classifying {folder}/{path.name}")
+            try:
+                labels = call_gemini(path)
+                current[path.name] = {"sha256": sha, "categories": labels}
+                errors.pop(path.name, None)
+                changed += 1
+                print(f"Saved labels for {path.name}: {', '.join(labels) or 'no matching category'}")
+            except Exception as error:
+                errors[path.name] = str(error)[:1500]
+                print(f"Could not classify {path.name}; continuing with next image: {error}")
+            time.sleep(REQUEST_GAP_SECONDS)
+
+        # Persist every five-image batch so a later API error never loses completed work.
+        save_checkpoint()
+        print(f"Checkpoint saved after batch {batch_number}/{len(batches)}: {len(current)} classified, {len(errors)} pending.")
+        if batch_number < len(batches):
+            time.sleep(BATCH_GAP_SECONDS)
+
+    removed = sorted(set(previous) - {p.name for p in files})
     if removed:
         print(f"Removed {len(removed)} stale entries from {output}")
-    data = {"model": MODEL, "categories": CATEGORIES, "images": current}
-    output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"{folder}: saved {len(current)} labels; newly classified {changed}.")
+    save_checkpoint()
+    print(f"{folder}: saved {len(current)} labels; newly classified {changed}; pending {len(errors)}.")
 
 def main():
     if not API_KEY:
