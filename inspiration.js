@@ -3,11 +3,7 @@ document.querySelector("#year").textContent=new Date().getFullYear();
 const menu=document.querySelector(".menu"),nav=document.querySelector("nav");
 menu.addEventListener("click",()=>nav.classList.toggle("open"));
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
-async function listFiles(folder){
- const response=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+folder,{headers:{Accept:"application/vnd.github+json"}});
- if(!response.ok)throw new Error(folder+" folder unavailable");
- return (await response.json()).filter(item=>item.type==="file");
-}
+async function loadManifest(path){const response=await fetch(path+"?v=1",{cache:"no-store"});if(!response.ok)throw new Error(path+" unavailable");const manifest=await response.json();return (manifest.files||[]).map(file=>({name:file.name,download_url:file.url}));}
 const gallery=document.querySelector("#inspiration-gallery");
 const count=document.querySelector("#inspiration-count");
 let inspirationImages=[],inspirationVideos=[],activeMedia="images",activeCategory="ALL",imageCategories={},videoCategories={};
@@ -55,11 +51,11 @@ function renderInspirationVideos(){
  visible.forEach((file,index)=>{const card=document.createElement("article");card.className="inspiration-video-card";const serial=document.createElement("span");serial.className="media-serial";serial.textContent=(file.name.match(/^([0-9]{3}) /)||[])[1]||String(inspirationVideos.indexOf(file)+1).padStart(3,"0");const player=document.createElement("video");player.controls=true;player.playsInline=true;player.preload="metadata";player.poster="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/inspiration-video-thumbnails/"+encodeURIComponent(file.name.replace(/^\d{3}\s+/,"").replace(/\.[^.]+$/,""))+".webp";player.src=file.download_url;player.setAttribute("aria-label",file.name);const title=document.createElement("p");title.className="video-title";title.textContent=file.name.replace(/[-_]/g," ").replace(/\.[^.]+$/,"");player.addEventListener("play",()=>grid.querySelectorAll("video").forEach(other=>{if(other!==player)other.pause();}));card.append(serial,player);grid.appendChild(card);});
 }
 async function loadInspirationImages(){
- try{inspirationImages=(await listFiles("inspiration-media")).filter(file=>/\.(jpe?g|png|webp|gif|avif)$/i.test(file.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));const response=await fetch("data/inspiration-categories.json",{cache:"no-store"});if(response.ok){const data=await response.json();imageCategories=data.images||{};}updateInspirationTotals();renderInspirationCategories();renderInspirationImages();}
+ try{inspirationImages=(await loadManifest("data/inspiration-media-manifest.json")).filter(file=>/\.(jpe?g|png|webp|gif|avif)$/i.test(file.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));const response=await fetch("data/inspiration-categories.json",{cache:"no-store"});if(response.ok){const data=await response.json();imageCategories=data.images||{};}updateInspirationTotals();renderInspirationCategories();renderInspirationImages();}
  catch(error){gallery.innerHTML='<p class="inspiration-empty">Could not load the inspiration-media folder. Please check the GitHub folder.</p>';count.textContent="DESIGN REFERENCES";}
 }
 async function loadInspirationVideos(){
- try{inspirationVideos=(await listFiles("inspiration-videos")).filter(file=>/\.(mp4|webm|ogg|mov)$/i.test(file.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));const response=await fetch("data/inspiration-video-categories.json",{cache:"no-store"});if(response.ok){const data=await response.json();videoCategories=data.images||{};}updateInspirationTotals();renderInspirationCategories();renderInspirationVideos();}
+ try{inspirationVideos=(await loadManifest("data/inspiration-videos-manifest.json")).filter(file=>/\.(mp4|webm|ogg|mov)$/i.test(file.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));const response=await fetch("data/inspiration-video-categories.json",{cache:"no-store"});if(response.ok){const data=await response.json();videoCategories=data.images||{};}updateInspirationTotals();renderInspirationCategories();renderInspirationVideos();}
  catch(error){const grid=document.querySelector("#inspiration-video-grid");grid.innerHTML='<p class="inspiration-empty">Could not load the inspiration-videos folder. Please check the GitHub folder.</p>';}
 }
 setupInspirationSwitch();setupInspirationFloatingNav();
