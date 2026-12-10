@@ -39,7 +39,7 @@ async function loadGallery(){
   gallery.querySelectorAll(".gallery-card").forEach((card,index)=>{card.style.transitionDelay=(index%6)*65+"ms";revealObserver.observe(card);});
  }catch(e){gallery.innerHTML='<div class="loading">Create a folder named media in this repository and add your images.<br><br>No special filenames are needed.</div>';count.textContent="YOUR COLLECTION";}
 }
-function openImage(i){current=i;boxImg.src=images[i].download_url;boxImg.alt=images[i].name;box.querySelector("small").textContent=(i+1)+" / "+images.length;box.classList.add("open");document.body.style.overflow="hidden";}
+function openImage(i){current=i;boxImg.src=images[i].download_url;boxImg.alt=images[i].name;const serial=(images[i].name.match(/^([0-9]{3})\s+/)||[])[1]||String(i+1).padStart(3,"0");box.querySelector("small").textContent=serial+" / "+String(images.length).padStart(3,"0");box.classList.add("open");document.body.style.overflow="hidden";}
 function closeImage(){box.classList.remove("open");document.body.style.overflow="";}
 function moveImage(d){openImage((current+d+images.length)%images.length);}
 box.querySelector(".close").addEventListener("click",closeImage);box.querySelector(".prev").addEventListener("click",()=>moveImage(-1));box.querySelector(".next").addEventListener("click",()=>moveImage(1));box.addEventListener("click",e=>{if(e.target===box)closeImage();});
