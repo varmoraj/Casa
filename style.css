@@ -96,3 +96,23 @@ footer .logo:hover{letter-spacing:.02em}
 .video-title{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 0}
 .video-empty{grid-column:1/-1;text-align:center;padding:42px 15px;color:var(--muted);font-size:12px;line-height:1.8}
 @media(max-width:760px){.videos{padding:65px 5% 75px}.video-gallery{grid-template-columns:1fr;gap:26px}.videos .section-head{margin-bottom:18px}}
+
+
+/* Discreet CASA help prompt — never dims or blocks the page */
+.help-widget{position:fixed;right:22px;bottom:22px;z-index:8;display:flex;flex-direction:column;align-items:flex-end;gap:10px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s ease,transform .35s ease,visibility .35s}
+.help-widget[hidden],.help-panel[hidden]{display:none!important}
+.help-widget.help-visible{opacity:1;visibility:visible;transform:translateY(0)}
+.help-teaser{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:#24251f;color:#f4f1eb;padding:13px 14px 13px 17px;font:500 11px "DM Sans",sans-serif;letter-spacing:.02em;box-shadow:0 8px 28px rgba(0,0,0,.16);cursor:pointer}
+.help-dot{width:7px;height:7px;border-radius:50%;background:#b58b63;box-shadow:0 0 0 4px rgba(181,139,99,.15)}
+.help-teaser-close{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:3px;border-radius:50%;font-size:16px;color:#c7c0b4;line-height:1}
+.help-teaser-close:hover{background:rgba(255,255,255,.13);color:#fff}
+.help-panel{position:relative;width:min(292px,calc(100vw - 36px));padding:23px 22px 20px;background:#f4f1eb;color:#25251f;border:1px solid rgba(37,37,31,.12);box-shadow:0 14px 42px rgba(0,0,0,.18);border-radius:4px}
+.help-kicker{display:block;font-size:8px;letter-spacing:.17em;color:#8a8175;margin:0 22px 13px 0}
+.help-title{font:400 25px/1.1 "Playfair Display",serif;margin:0 0 9px;letter-spacing:-.035em}
+.help-copy{font-size:11px;line-height:1.7;color:#77776f;margin:0 0 17px;max-width:230px}
+.help-whatsapp{display:flex;justify-content:space-between;align-items:center;background:#24251f;color:#f4f1eb;padding:12px 14px;font-size:10px;letter-spacing:.04em;transition:background .2s}
+.help-whatsapp:hover{background:#514334}
+.help-close{position:absolute;top:10px;right:12px;border:0;background:transparent;color:#77776f;font-size:21px;line-height:1;cursor:pointer}
+.help-close:hover{color:#25251f}
+@media(max-width:600px){.help-widget{right:14px;bottom:14px}.help-teaser{padding:12px 12px 12px 15px;font-size:10px}.help-panel{width:min(278px,calc(100vw - 28px));padding:20px 18px 17px}}
+@media(prefers-reduced-motion:reduce){.help-widget{transition:none}}
