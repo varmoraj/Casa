@@ -1,5 +1,6 @@
 {
   "model": "gemini-3.5-flash-lite",
+  "batch_size": 5,
   "categories": [
     "Beds",
     "Sofas",
@@ -228,5 +229,6 @@
         "Chairs"
       ]
     }
-  }
+  },
+  "errors": {}
 }
