@@ -64,3 +64,12 @@ footer .logo:hover{letter-spacing:.02em}
  .section-head>p{margin:8px 0 0}
  .gallery-bar{padding:10px 0}
 }
+
+/* CASA Instagram links */
+.instagram-link,.footer-instagram{display:inline-flex!important;align-items:center;gap:9px}
+.instagram-link svg,.footer-instagram svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.instagram-link svg .ig-dot,.footer-instagram svg .ig-dot{fill:currentColor;stroke:none}
+.contact-grid{grid-template-columns:1fr 1fr 1.35fr .8fr}
+.footer-instagram{font-size:8px;letter-spacing:.16em;color:#f2eee6}
+.footer-instagram:hover{color:#c7a17d}
+@media(max-width:760px){.contact-grid{grid-template-columns:1fr}.footer-instagram{margin-right:auto}}
