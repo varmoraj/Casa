@@ -18,11 +18,34 @@ function setupInspirationFloatingNav(){
  const sections=[document.querySelector("#inspiration-images"),document.querySelector("#inspiration-videos")];
  const links=[...floating.querySelectorAll("[data-inspiration-float]")];
  const setActive=target=>links.forEach(link=>link.classList.toggle("is-active",link.dataset.inspirationFloat===target));
- links.forEach(link=>link.addEventListener("click",event=>{event.preventDefault();const target=document.getElementById(link.dataset.inspirationFloat==="images"?"inspiration-images":"inspiration-videos");target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});setActive(link.dataset.inspirationFloat);}));
+ const syncMedia=target=>{
+  if(activeMedia===target)return;
+  activeMedia=target;
+  document.querySelectorAll("[data-inspiration-target]").forEach(link=>link.classList.toggle("is-active",link.dataset.inspirationTarget===target));
+  renderInspirationCategories();
+ };
+ links.forEach(link=>link.addEventListener("click",event=>{
+  event.preventDefault();
+  const targetName=link.dataset.inspirationFloat;
+  syncMedia(targetName);
+  const target=document.getElementById(targetName==="images"?"inspiration-images":"inspiration-videos");
+  target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  setActive(targetName);
+ }));
  const visible=new Set();
- const visibilityObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)visible.add(entry.target);else visible.delete(entry.target);});floating.classList.toggle("is-hidden",visible.size===0);},{threshold:0,rootMargin:"-5% 0px -5% 0px"});
+ const visibilityObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting)visible.add(entry.target);else visible.delete(entry.target);});
+  floating.classList.toggle("is-hidden",visible.size===0);
+ },{threshold:0,rootMargin:"-5% 0px -5% 0px"});
  sections.forEach(section=>visibilityObserver.observe(section));
- const activeObserver=new IntersectionObserver(entries=>{const current=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(current)setActive(current.target.id==="inspiration-images"?"images":"videos");},{rootMargin:"-20% 0px -55% 0px",threshold:[0,.1,.25,.5]});
+ const activeObserver=new IntersectionObserver(entries=>{
+  const current=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+  if(current){
+   const target=current.target.id==="inspiration-images"?"images":"videos";
+   setActive(target);
+   syncMedia(target);
+  }
+ },{rootMargin:"-20% 0px -55% 0px",threshold:[0,.1,.25,.5]});
  sections.forEach(section=>activeObserver.observe(section));
 }
 function setupInspirationSwitch(){
