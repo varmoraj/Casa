@@ -1,6 +1,11 @@
 name: AI furniture photo categorization
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/classify_furniture.py"
+      - ".github/workflows/classify-furniture-images.yml"
   workflow_run:
     workflows:
       - Number uploaded media files
@@ -15,7 +20,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: casa-media-automation
+  group: casa-ai-categorization
   cancel-in-progress: false
   queue: max
 
