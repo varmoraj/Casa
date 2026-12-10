@@ -1,0 +1,28 @@
+const OWNER="varmoraj",REPO="Casa",FOLDER="media";
+const gallery=document.querySelector("#gallery"),message=document.querySelector("#message"),count=document.querySelector("#count"),box=document.querySelector("#lightbox"),boxImg=box.querySelector("img");
+let images=[],current=0;
+document.querySelector("#year").textContent=new Date().getFullYear();
+async function loadGallery(){
+ try{
+  const response=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+FOLDER,{headers:{Accept:"application/vnd.github+json"}});
+  if(!response.ok)throw new Error("folder");
+  const files=await response.json();
+  images=files.filter(f=>f.type==="file"&&/\.(jpe?g|png|webp|gif|avif)$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));
+  gallery.innerHTML="";
+  count.textContent=images.length+" IMAGES IN THE COLLECTION";
+  if(!images.length){gallery.innerHTML='<div class="loading">Your collection is ready for its first image.<br><br>Add any JPG, PNG, WEBP, GIF or AVIF files to the media folder in GitHub.</div>';return;}
+  images.forEach((item,index)=>{
+   const button=document.createElement("button");button.className="gallery-card";button.type="button";button.style.animationDelay=Math.min(index*55,550)+"ms";
+   const img=document.createElement("img");img.src=item.download_url;img.alt=item.name.replace(/[-_]/g," ").replace(/\.[^.]+$/,"");img.loading="lazy";img.decoding="async";
+   button.appendChild(img);button.addEventListener("click",()=>openImage(index));gallery.appendChild(button);
+  });
+  message.textContent="New images added to the GitHub media folder appear here automatically.";
+ }catch(e){gallery.innerHTML='<div class="loading">Create a folder named media in this repository and add your images.<br><br>No special filenames are needed.</div>';count.textContent="YOUR COLLECTION";}
+}
+function openImage(i){current=i;boxImg.src=images[i].download_url;boxImg.alt=images[i].name;box.querySelector("small").textContent=(i+1)+" / "+images.length;box.classList.add("open");document.body.style.overflow="hidden";}
+function closeImage(){box.classList.remove("open");document.body.style.overflow="";}
+function moveImage(d){openImage((current+d+images.length)%images.length);}
+box.querySelector(".close").addEventListener("click",closeImage);box.querySelector(".prev").addEventListener("click",()=>moveImage(-1));box.querySelector(".next").addEventListener("click",()=>moveImage(1));box.addEventListener("click",e=>{if(e.target===box)closeImage();});
+document.addEventListener("keydown",e=>{if(!box.classList.contains("open"))return;if(e.key==="Escape")closeImage();if(e.key==="ArrowLeft")moveImage(-1);if(e.key==="ArrowRight")moveImage(1);});
+const menu=document.querySelector(".menu"),nav=document.querySelector("nav");menu.addEventListener("click",()=>nav.classList.toggle("open"));nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+loadGallery();
