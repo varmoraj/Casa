@@ -254,3 +254,14 @@ footer .logo:hover{letter-spacing:.02em}
 @media(max-width:420px){
   .inspiration-video-grid{grid-template-columns:1fr!important;}
 }
+
+
+/* Subtle serial number overlay on all image and video cards */
+.gallery-card,.inspiration-card,.video-card,.inspiration-video-card{position:relative}
+.media-serial{
+ position:absolute;top:10px;left:12px;z-index:2;
+ color:rgba(255,255,255,.78);font:500 10px/1 "DM Sans",sans-serif;
+ letter-spacing:.12em;text-shadow:0 1px 5px rgba(0,0,0,.45);
+ pointer-events:none;opacity:.78;
+}
+.video-card .media-serial,.inspiration-video-card .media-serial{top:10px;left:10px}
