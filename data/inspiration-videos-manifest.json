@@ -1,5 +1,46 @@
 {
   "version": 1,
   "folder": "inspiration-videos",
-  "files": []
+  "files": [
+    {
+      "name": "001 1.mp4",
+      "url": "https://raw.githubusercontent.com/varmoraj/Casa/main/inspiration-videos/001%201.mp4"
+    },
+    {
+      "name": "002 10.mp4",
+      "url": "https://raw.githubusercontent.com/varmoraj/Casa/main/inspiration-videos/002%2010.mp4"
+    },
+    {
+      "name": "003 2.mp4",
+      "url": "https://raw.githubusercontent.com/varmoraj/Casa/main/inspiration-videos/003%202.mp4"
+    },
+    {
+      "name": "004 3.mp4",
+      "url": "https://raw.githubusercontent.com/varmoraj/Casa/main/inspiration-videos/004%203.mp4"
+    },
+    {
+      "name": "005 4.mp4",
+      "url": "https://raw.githubusercontent.com/varmoraj/Casa/main/inspiration-videos/005%204.mp4"
+    },
+    {
+      "name": "006 5.mp4",
+      "url": "https://raw.githubusercontent.com/varmoraj/Casa/main/inspiration-videos/006%205.mp4"
+    },
+    {
+      "name": "007 6.mp4",
+      "url": "https://raw.githubusercontent.com/varmoraj/Casa/main/inspiration-videos/007%206.mp4"
+    },
+    {
+      "name": "008 7.mp4",
+      "url": "https://raw.githubusercontent.com/varmoraj/Casa/main/inspiration-videos/008%207.mp4"
+    },
+    {
+      "name": "009 8.mp4",
+      "url": "https://raw.githubusercontent.com/varmoraj/Casa/main/inspiration-videos/009%208.mp4"
+    },
+    {
+      "name": "010 9.mp4",
+      "url": "https://raw.githubusercontent.com/varmoraj/Casa/main/inspiration-videos/010%209.mp4"
+    }
+  ]
 }
