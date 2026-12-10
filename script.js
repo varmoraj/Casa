@@ -31,8 +31,9 @@ async function loadGallery(){
   if(!images.length){gallery.innerHTML='<div class="loading">Your collection is ready for its first image.<br><br>Add image files in any format supported by your browser to the media folder in GitHub.</div>';return;}
   images.forEach((item,index)=>{
    const button=document.createElement("button");button.className="gallery-card";button.type="button";button.style.animationDelay=Math.min(index*55,550)+"ms";
+   const serial=document.createElement("span");serial.className="media-serial";serial.textContent=/^\d{3} /.test(item.name)?item.name.slice(0,3):String(index+1).padStart(3,"0");
    const img=document.createElement("img");img.src=item.download_url;img.alt=item.name.replace(/[-_]/g," ").replace(/\.[^.]+$/,"");img.loading="lazy";img.decoding="async";
-   button.appendChild(img);button.addEventListener("click",()=>openImage(index));gallery.appendChild(button);
+   button.append(serial,img);button.addEventListener("click",()=>openImage(index));gallery.appendChild(button);
   });
   const revealObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target);}})},{threshold:.08,rootMargin:"0px 0px 70px 0px"});
   gallery.querySelectorAll(".gallery-card").forEach((card,index)=>{card.style.transitionDelay=(index%6)*65+"ms";revealObserver.observe(card);});
@@ -64,7 +65,7 @@ async function loadVideos(){
   if(!videos.length){videoGallery.innerHTML='<p class="video-empty">Add MP4, MOV or WebM files to the videos folder in GitHub. They will appear here automatically.</p>';return;}
   videos.forEach((file,index)=>{
    const card=document.createElement("article");card.className="video-card";
-   const serial=document.createElement("span");serial.className="media-serial";serial.textContent=(file.name.match(/^([0-9]{3})\\s/)||[])[1]||String(index+1).padStart(3,"0");
+   const serial=document.createElement("span");serial.className="media-serial";serial.textContent=(file.name.match(/^([0-9]{3}) /)||[])[1]||String(index+1).padStart(3,"0");
    const player=document.createElement("video");player.controls=true;player.playsInline=true;player.preload="metadata";player.poster="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/video-thumbnails/"+encodeURIComponent(file.name.replace(/\\.[^.]+$/,""))+".webp";player.src=file.download_url;player.setAttribute("aria-label",file.name);
    const title=document.createElement("p");title.className="video-title";title.textContent=file.name.replace(/[-_]/g," ").replace(/\.[^.]+$/,"");
    player.addEventListener("play",()=>videoGallery.querySelectorAll("video").forEach(other=>{if(other!==player)other.pause();}));
