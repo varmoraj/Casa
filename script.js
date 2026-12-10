@@ -48,3 +48,31 @@ const menu=document.querySelector(".menu"),nav=document.querySelector("nav");men
 loadGallery();
 // Subtle scroll progress accent
 let progressTick=false;window.addEventListener("scroll",()=>{if(progressTick)return;progressTick=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-window.innerHeight;document.documentElement.style.setProperty("--page-progress",max>0?String(window.scrollY/max):"0");progressTick=false;});},{passive:true});
+
+
+// Load videos independently from the root-level videos folder.
+async function loadVideos(){
+ const videoGallery=document.querySelector("#video-gallery");
+ const videoCount=document.querySelector("#video-count");
+ if(!videoGallery)return;
+ try{
+  const response=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/videos",{headers:{Accept:"application/vnd.github+json"}});
+  if(!response.ok)throw new Error("videos folder");
+  const files=await response.json();
+  const videos=files.filter(file=>file.type==="file"&&/\.(mp4|webm|ogg|mov)$/i.test(file.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));
+  videoGallery.replaceChildren();
+  videoCount.textContent=videos.length+" VIDEOS";
+  if(!videos.length){videoGallery.innerHTML='<p class="video-empty">Add MP4, MOV or WebM files to the videos folder in GitHub. They will appear here automatically.</p>';return;}
+  videos.forEach(file=>{
+   const card=document.createElement("article");card.className="video-card";
+   const player=document.createElement("video");player.controls=true;player.playsInline=true;player.preload="metadata";player.src=file.download_url;player.setAttribute("aria-label",file.name);
+   const title=document.createElement("p");title.className="video-title";title.textContent=file.name.replace(/[-_]/g," ").replace(/\.[^.]+$/,"");
+   player.addEventListener("play",()=>videoGallery.querySelectorAll("video").forEach(other=>{if(other!==player)other.pause();}));
+   card.append(player,title);videoGallery.appendChild(card);
+  });
+ }catch(error){
+  videoCount.textContent="CASA VIDEOS";
+  videoGallery.innerHTML='<p class="video-empty">Create a folder named videos in the main repository and add your video files.</p>';
+ }
+}
+loadVideos();
