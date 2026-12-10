@@ -1,0 +1,72 @@
+name: Generate video thumbnails
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "videos/**"
+      - "inspiration-videos/**"
+      - ".github/workflows/generate-video-thumbnails.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: casa-video-thumbnails
+  cancel-in-progress: false
+
+jobs:
+  thumbnails:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out CASA
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Generate WebP thumbnails
+        shell: bash
+        run: |
+          set -euo pipefail
+          generate_for_folder() {
+            local source_dir="$1"
+            local output_dir="$2"
+            mkdir -p "$output_dir"
+            if [ ! -d "$source_dir" ]; then
+              return
+            fi
+            while IFS= read -r -d '' video; do
+              local filename
+              local output
+              local duration
+              local seek
+              filename="$(basename "$video")"
+              output="$output_dir/${filename%.*}.webp"
+              duration="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$video" 2>/dev/null || echo 0)"
+              seek="$(awk -v d="$duration" 'BEGIN { s=d*0.20; if (s>3) s=3; if (s<0.1) s=0.1; printf "%.2f",s }')"
+              echo "Creating thumbnail: $output (at ${seek}s)"
+              if ! ffmpeg -hide_banner -loglevel error -y -ss "$seek" -i "$video" -frames:v 1 -vf "scale='min(1000,iw)':-2" -c:v libwebp -quality 84 "$output"; then
+                ffmpeg -hide_banner -loglevel error -y -i "$video" -frames:v 1 -vf "scale='min(1000,iw)':-2" -c:v libwebp -quality 84 "$output"
+              fi
+            done < <(find "$source_dir" -maxdepth 1 -type f \( -iname '*.mp4' -o -iname '*.mov' -o -iname '*.webm' -o -iname '*.ogg' -o -iname '*.m4v' \) -print0)
+          }
+          generate_for_folder "videos" "video-thumbnails"
+          generate_for_folder "inspiration-videos" "inspiration-video-thumbnails"
+
+      - name: Commit generated thumbnails
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add video-thumbnails inspiration-video-thumbnails
+          if git diff --cached --quiet; then
+            echo "No thumbnail changes to commit."
+          else
+            git commit -m "Generate video thumbnails"
+            git push
+          fi
