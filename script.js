@@ -24,6 +24,8 @@ async function loadGallery(){
   if(!response.ok)throw new Error("folder");
   const files=await response.json();
   images=files.filter(f=>f.type==="file"&&/\.(jpe?g|png|webp|gif|avif)$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));
+  const heroFrame=document.querySelector("#hero-image-frame");
+  if(images.length&&heroFrame){const heroImg=document.createElement("img");heroImg.src=images[0].download_url;heroImg.alt="CASA furniture showcase";heroImg.fetchPriority="high";heroFrame.appendChild(heroImg);}
   gallery.innerHTML="";
   count.textContent=images.length+" IMAGES IN THE COLLECTION";
   if(!images.length){gallery.innerHTML='<div class="loading">Your collection is ready for its first image.<br><br>Add any JPG, PNG, WEBP, GIF or AVIF files to the media folder in GitHub.</div>';return;}
