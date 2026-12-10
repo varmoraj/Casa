@@ -1,6 +1,6 @@
 const OWNER="varmoraj",REPO="Casa",FOLDER="media";
 const gallery=document.querySelector("#gallery"),message=document.querySelector("#message"),count=document.querySelector("#count"),box=document.querySelector("#lightbox"),boxImg=box.querySelector("img");
-let images=[],current=0;
+let images=[],allImages=[],current=0,activeCategory="ALL",categoryData={};
 document.querySelector("#year").textContent=new Date().getFullYear();
 function renderContact(){
  const details=window.CASA_CONTACT;
@@ -23,21 +23,26 @@ async function loadGallery(){
   const response=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+FOLDER,{headers:{Accept:"application/vnd.github+json"}});
   if(!response.ok)throw new Error("folder");
   const files=await response.json();
-  images=files.filter(f=>f.type==="file").sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));
+  allImages=files.filter(f=>f.type==="file"&&/\.(jpe?g|png|webp|gif|avif)$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));
+  try{const categoryResponse=await fetch("data/furniture-categories.json",{cache:"no-store"});if(categoryResponse.ok){const categoryJson=await categoryResponse.json();categoryData=categoryJson.images||{};}}catch(categoryError){console.warn("Furniture categories are not available yet.",categoryError);}
+  renderCategoryFilters();
+  applyCategoryFilter("ALL");
   const heroFrame=document.querySelector("#hero-image-frame");
-  if(images.length&&heroFrame){const heroImg=document.createElement("img");heroImg.src=images[0].download_url;heroImg.alt="CASA furniture showcase";heroImg.fetchPriority="high";heroFrame.appendChild(heroImg);}
-  gallery.innerHTML="";
-  count.textContent=images.length+" IMAGES IN THE COLLECTION";
-  if(!images.length){gallery.innerHTML='<div class="loading">Your collection is ready for its first image.<br><br>Add image files in any format supported by your browser to the media folder in GitHub.</div>';return;}
-  images.forEach((item,index)=>{
-   const button=document.createElement("button");button.className="gallery-card";button.type="button";button.style.animationDelay=Math.min(index*55,550)+"ms";
-   const serial=document.createElement("span");serial.className="media-serial";serial.textContent=/^\d{3} /.test(item.name)?item.name.slice(0,3):String(index+1).padStart(3,"0");
-   const img=document.createElement("img");img.src=item.download_url;img.alt=item.name.replace(/[-_]/g," ").replace(/\.[^.]+$/,"");img.loading="lazy";img.decoding="async";
-   button.append(serial,img);button.addEventListener("click",()=>openImage(index));gallery.appendChild(button);
-  });
-  const revealObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target);}})},{threshold:.08,rootMargin:"0px 0px 70px 0px"});
-  gallery.querySelectorAll(".gallery-card").forEach((card,index)=>{card.style.transitionDelay=(index%6)*65+"ms";revealObserver.observe(card);});
+  if(allImages.length&&heroFrame){const heroImg=document.createElement("img");heroImg.src=allImages[0].download_url;heroImg.alt="CASA furniture showcase";heroImg.fetchPriority="high";heroFrame.appendChild(heroImg);}
  }catch(e){gallery.innerHTML='<div class="loading">Create a folder named media in this repository and add your images.<br><br>No special filenames are needed.</div>';count.textContent="YOUR COLLECTION";}
+}
+function renderCategoryFilters(){
+ const host=document.querySelector("#category-filters");if(!host)return;
+ const labels=["ALL","Beds","Sofas","Tables","Chairs","Wardrobes","TV Units","Cabinets & Storage","Dining Furniture","Office Furniture","Bedroom Furniture","Living Room Furniture","Other"];
+ host.replaceChildren();labels.forEach(label=>{const button=document.createElement("button");button.type="button";button.className="category-filter"+(label===activeCategory?" is-active":"");button.textContent=label;button.addEventListener("click",()=>applyCategoryFilter(label));host.appendChild(button);});
+}
+function applyCategoryFilter(category){
+ activeCategory=category;images=category==="ALL"?allImages:allImages.filter(file=>(categoryData[file.name]?.categories||[]).includes(category));
+ const host=document.querySelector("#category-filters");if(host)host.querySelectorAll("button").forEach(button=>button.classList.toggle("is-active",button.textContent===category));
+ gallery.replaceChildren();count.textContent=(category==="ALL"?allImages.length:images.length)+" "+(category==="ALL"?"IMAGES IN THE COLLECTION":category.toUpperCase()+" · "+images.length+" IMAGES");
+ if(!images.length){gallery.innerHTML='<div class="loading">'+(category==="ALL"?"Your collection is ready for its first image.":"No photos in this category yet. New photos are categorized automatically.")+'</div>';return;}
+ images.forEach((item,index)=>{const button=document.createElement("button");button.className="gallery-card";button.type="button";button.style.animationDelay=Math.min(index*55,550)+"ms";const serial=document.createElement("span");serial.className="media-serial";serial.textContent=/^\d{3} /.test(item.name)?item.name.slice(0,3):String(allImages.indexOf(item)+1).padStart(3,"0");const img=document.createElement("img");img.src=item.download_url;img.alt=item.name.replace(/[-_]/g," ").replace(/\.[^.]+$/,"");img.loading="lazy";img.decoding="async";button.append(serial,img);button.addEventListener("click",()=>openImage(index));gallery.appendChild(button);});
+ const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}})},{threshold:.08,rootMargin:"0px 0px 70px 0px"});gallery.querySelectorAll(".gallery-card").forEach((card,index)=>{card.style.transitionDelay=(index%6)*65+"ms";observer.observe(card);});
 }
 function openImage(i){current=i;boxImg.src=images[i].download_url;boxImg.alt=images[i].name;const serial=(images[i].name.match(/^([0-9]{3})\s+/)||[])[1]||String(i+1).padStart(3,"0");box.querySelector("small").textContent=serial+" / "+String(images.length).padStart(3,"0");box.classList.add("open");document.body.style.overflow="hidden";}
 function closeImage(){box.classList.remove("open");document.body.style.overflow="";}
