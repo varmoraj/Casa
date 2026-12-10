@@ -22,8 +22,9 @@ async function loadInspirationImages(){
   if(!files.length){gallery.innerHTML='<p class="inspiration-empty">Your inspiration gallery is ready. Add image files to the inspiration-media folder in GitHub and they will appear here automatically.</p>';return;}
   files.forEach(file=>{
    const button=document.createElement("button");button.type="button";button.className="inspiration-card";
+   const serial=document.createElement("span");serial.className="media-serial";serial.textContent=/^\d{3} /.test(file.name)?file.name.slice(0,3):String(files.indexOf(file)+1).padStart(3,"0");
    const img=document.createElement("img");img.src=file.download_url;img.alt=file.name.replace(/[-_]/g," ").replace(/\.[^.]+$/,"");img.loading="lazy";img.decoding="async";
-   button.appendChild(img);button.addEventListener("click",()=>{lightboxImg.src=file.download_url;lightboxImg.alt=img.alt;lightbox.classList.add("open");});gallery.appendChild(button);
+   button.append(serial,img);button.addEventListener("click",()=>{lightboxImg.src=file.download_url;lightboxImg.alt=img.alt;lightbox.classList.add("open");});gallery.appendChild(button);
   });
  }catch(error){gallery.innerHTML='<p class="inspiration-empty">Could not load the inspiration-media folder. Please check the GitHub folder.</p>';count.textContent="DESIGN REFERENCES";}
 }
@@ -33,7 +34,7 @@ async function loadInspirationVideos(){
   const files=(await listFiles("inspiration-videos")).filter(file=>/\.(mp4|webm|ogg|mov)$/i.test(file.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"}));
   grid.replaceChildren();count.textContent=files.length+" VIDEOS";
   if(!files.length){grid.innerHTML='<p class="inspiration-empty">Add MP4, MOV or WebM files to the inspiration-videos folder. They will appear here automatically.</p>';return;}
-  files.forEach((file,index)=>{const card=document.createElement("article");card.className="inspiration-video-card";const serial=document.createElement("span");serial.className="media-serial";serial.textContent=(file.name.match(/^([0-9]{3})\\s/)||[])[1]||String(index+1).padStart(3,"0");const player=document.createElement("video");player.controls=true;player.playsInline=true;player.preload="metadata";player.poster="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/inspiration-video-thumbnails/"+encodeURIComponent(file.name.replace(/\\.[^.]+$/,""))+".webp";player.src=file.download_url;player.setAttribute("aria-label",file.name);const title=document.createElement("p");title.className="video-title";title.textContent=file.name.replace(/[-_]/g," ").replace(/\.[^.]+$/,"");player.addEventListener("play",()=>grid.querySelectorAll("video").forEach(other=>{if(other!==player)other.pause();}));card.append(serial,player);grid.appendChild(card);});
+  files.forEach((file,index)=>{const card=document.createElement("article");card.className="inspiration-video-card";const serial=document.createElement("span");serial.className="media-serial";serial.textContent=(file.name.match(/^([0-9]{3}) /)||[])[1]||String(index+1).padStart(3,"0");const player=document.createElement("video");player.controls=true;player.playsInline=true;player.preload="metadata";player.poster="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/inspiration-video-thumbnails/"+encodeURIComponent(file.name.replace(/\\.[^.]+$/,""))+".webp";player.src=file.download_url;player.setAttribute("aria-label",file.name);const title=document.createElement("p");title.className="video-title";title.textContent=file.name.replace(/[-_]/g," ").replace(/\.[^.]+$/,"");player.addEventListener("play",()=>grid.querySelectorAll("video").forEach(other=>{if(other!==player)other.pause();}));card.append(serial,player);grid.appendChild(card);});
  }catch(error){grid.innerHTML='<p class="inspiration-empty">Could not load the inspiration-videos folder. Please check the GitHub folder.</p>';count.textContent="INSPIRATION VIDEOS";}
 }
 loadInspirationImages();loadInspirationVideos();
