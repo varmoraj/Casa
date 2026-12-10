@@ -14,5 +14,802 @@
     "Living Room Furniture",
     "Other"
   ],
-  "images": {}
+  "images": {
+    "001 IMG_5D70018F5FF1-1.webp": {
+      "sha256": "f09c0ed5c61cebb996e7b884fe4912396a4d4e994acd4f1338d3dcc2fd441fec",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Cabinets & Storage",
+        "Chairs",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "002 IMG_5D70018F5FF1-10.webp": {
+      "sha256": "58b27ba959e6d0868314fba01f1eff36be98be65017907103d450bf0f8ff99b3",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Chairs",
+        "Tables"
+      ]
+    },
+    "003 IMG_5D70018F5FF1-11.webp": {
+      "sha256": "eca815caddab82face416d0620adb02289c3e3f2398912b7fe7ff886be494d61",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Cabinets & Storage",
+        "Chairs",
+        "Tables"
+      ]
+    },
+    "004 IMG_5D70018F5FF1-12.webp": {
+      "sha256": "6b0d17ec88f133cbbf0367859cc53e8fa98c118c909678643ef5959e289f1672",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas"
+      ]
+    },
+    "005 IMG_5D70018F5FF1-13.webp": {
+      "sha256": "b39994489b20e0584c48c3f07c4d64ede3581f6c978127ba60f204b30b76defa",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "006 IMG_5D70018F5FF1-14.webp": {
+      "sha256": "54654fcf1c8cc7c88817ad872a05d6abb5a16624253bd4f2d813350ca6a0142b",
+      "categories": [
+        "Cabinets & Storage",
+        "Living Room Furniture",
+        "TV Units",
+        "Tables"
+      ]
+    },
+    "007 IMG_5D70018F5FF1-15.webp": {
+      "sha256": "26da322ee4f3d71ef5bbe829bc6de286bb542887641289fb328c8d1b6d6dd748",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas"
+      ]
+    },
+    "008 IMG_5D70018F5FF1-16.webp": {
+      "sha256": "fb2c3c84d9055614f4f96afd5712a75b2503bfd9ba2cb114336a4a92b4f0ca25",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas"
+      ]
+    },
+    "009 IMG_5D70018F5FF1-17.webp": {
+      "sha256": "5923cf4c9994e126b44edf8c8ed22c37040d85e074e0d35d0b9b8a8227e06477",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas"
+      ]
+    },
+    "010 IMG_5D70018F5FF1-18.webp": {
+      "sha256": "60206bb7a9d1944c4ce485f640d2fe9be00a44e06eb9ad26320e748eebf8d312",
+      "categories": [
+        "Chairs",
+        "Dining Furniture",
+        "Tables"
+      ]
+    },
+    "011 IMG_5D70018F5FF1-19.webp": {
+      "sha256": "b28fced38cacf2ff69f6791338bf606fdbe690b4c58e65872003eb61452e8c83",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "012 IMG_5D70018F5FF1-2.webp": {
+      "sha256": "1b06740f6f58587b2fa3859d34de1563f0a657bfd01d04b4380bb9a72f7f5203",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "013 IMG_5D70018F5FF1-20.webp": {
+      "sha256": "44b16e0129ef2c91573929edcb0b3a186874c6072881f07171c01a54254937cf",
+      "categories": [
+        "Chairs",
+        "Tables"
+      ]
+    },
+    "014 IMG_5D70018F5FF1-21.webp": {
+      "sha256": "9b0317ac8ae7129c57019ab10e5010b7eaaffdc5f863648c284f29e4e5dcf8bc",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Tables"
+      ]
+    },
+    "015 IMG_5D70018F5FF1-3.webp": {
+      "sha256": "e9da11c702a8fcdc40025c6636168cca60b810078e648a922cfc1a2a5d439355",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas"
+      ]
+    },
+    "016 IMG_5D70018F5FF1-4.webp": {
+      "sha256": "02761cafbe696e3ee4d436faeb67dc5104b4fd6b258a3ae92c4ecf4acb38461d",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "017 IMG_5D70018F5FF1-5.webp": {
+      "sha256": "abcf83ea83be5b021dfdfb213ad5f98ccd7d2fe9fb8bb67688bec32c4a1bae6c",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Cabinets & Storage"
+      ]
+    },
+    "018 IMG_5D70018F5FF1-6.webp": {
+      "sha256": "bf14f57e8480c7927f31433258f3a60f3c05854d7ce82502c0104cd3287553db",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas"
+      ]
+    },
+    "019 IMG_5D70018F5FF1-7.webp": {
+      "sha256": "45b23787ed4c4873d4c80d17601c12263dea1d273a8f840758ab7eccb612d6ed",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Sofas"
+      ]
+    },
+    "020 IMG_5D70018F5FF1-8.webp": {
+      "sha256": "2c0ce0a9db3ef6c816871f76d30151fc71283d5054d5061778aaf32c4cd56d6a",
+      "categories": [
+        "Living Room Furniture"
+      ]
+    },
+    "021 IMG_5D70018F5FF1-9.webp": {
+      "sha256": "d922e62c1027dcb71d2d5f38a461f54e70a5a40e7feef54c9e5be90033569b2b",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas"
+      ]
+    },
+    "022 IMG_9E26FB918CAC-100.webp": {
+      "sha256": "280671314848bcf1c32fc9c6cadb5eebc8c3f6785f01af3880281107578925b2",
+      "categories": [
+        "Cabinets & Storage",
+        "Tables"
+      ]
+    },
+    "023 IMG_9E26FB918CAC-101.webp": {
+      "sha256": "2bbd0b75d5e6f2546ec768c49ae9bc47d07fc3ad3e4ff75870632fc8b68132b2",
+      "categories": [
+        "Chairs",
+        "Dining Furniture",
+        "Tables"
+      ]
+    },
+    "024 IMG_9E26FB918CAC-102.webp": {
+      "sha256": "87775d9ec5afc8a3c9363dd57a429f3402ed20de6b20d83171249a9127b51b89",
+      "categories": [
+        "Chairs",
+        "Dining Furniture",
+        "Tables"
+      ]
+    },
+    "025 IMG_9E26FB918CAC-103.webp": {
+      "sha256": "db9184bbf37e80a7dd58f251523d4aba337c14959de50da83de0d2235ccc0f03",
+      "categories": [
+        "Chairs",
+        "Dining Furniture",
+        "Tables"
+      ]
+    },
+    "026 IMG_9E26FB918CAC-104.webp": {
+      "sha256": "ab2eda9428ac077221dff87650201a07852d81b0137798360cf0c6f796077684",
+      "categories": [
+        "Chairs",
+        "Dining Furniture",
+        "Tables"
+      ]
+    },
+    "027 IMG_9E26FB918CAC-105.webp": {
+      "sha256": "132de168a88ee31a6d999fc83f74c18cfea460f20679ba438bb7d8b596342ef8",
+      "categories": [
+        "Chairs",
+        "Dining Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "028 IMG_9E26FB918CAC-31.webp": {
+      "sha256": "6fb278b2bcfa01da10d81e90e2b0d38b13fedfc03e4e2f873ebea3ab0dbce111",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "029 IMG_9E26FB918CAC-32.webp": {
+      "sha256": "68e44d25db371ba96223088336eea967b88c3fb12c1f5d7f0871a1029a138a9e",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Cabinets & Storage",
+        "Chairs",
+        "Dining Furniture",
+        "Tables"
+      ]
+    },
+    "030 IMG_9E26FB918CAC-33.webp": {
+      "sha256": "347bdc2784c5953d8f5ef8ae67aaeea61cf5978296e96b0b2fb1144586234eb5",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture"
+      ]
+    },
+    "031 IMG_9E26FB918CAC-34.webp": {
+      "sha256": "cc934878b8e030e34dfc5819d7814b33d4a337d155b94f4fc65df7c0ac9decd0",
+      "categories": [
+        "Chairs",
+        "Dining Furniture",
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "032 IMG_9E26FB918CAC-35.webp": {
+      "sha256": "06af6520e4f3586586db58cb995868558a739f27beba05edf703ae0cf12b7787",
+      "categories": [
+        "Chairs",
+        "Dining Furniture",
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "033 IMG_9E26FB918CAC-36.webp": {
+      "sha256": "8339c96bf3f46be8056c3ed92d3849ef8a2265bf60499568ded3f4d6d34abc43",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Cabinets & Storage",
+        "Wardrobes"
+      ]
+    },
+    "034 IMG_9E26FB918CAC-37.webp": {
+      "sha256": "b9a03e548405615edd92169b90d1bccc2e65b486479f0375aae5479b1862e589",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "035 IMG_9E26FB918CAC-38.webp": {
+      "sha256": "efbcb9beb8ab246ecd8c49504866073ae97ef283aa3cd1b62f676f8378ecff09",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds"
+      ]
+    },
+    "036 IMG_9E26FB918CAC-39.webp": {
+      "sha256": "072ee6c20e28feb65d6136a3eee9ff35c8a14d985a1e52b2221f001fe4b16c98",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Chairs",
+        "Tables"
+      ]
+    },
+    "037 IMG_9E26FB918CAC-40.webp": {
+      "sha256": "04c631d0003b355238ca17b26519d19d23ea17ca3abef6d1e3ce7002471a1ae4",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "038 IMG_9E26FB918CAC-41.webp": {
+      "sha256": "f6f6fd5bf1826088ae667d44cf63b2d77c42d3c745be7506045f9e70b6b5db3a",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture"
+      ]
+    },
+    "039 IMG_9E26FB918CAC-42.webp": {
+      "sha256": "678cba3a9215e73db1a02da0a2d1c3b020467f45224251aa53825dec1c137cf7",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "TV Units"
+      ]
+    },
+    "040 IMG_9E26FB918CAC-43.webp": {
+      "sha256": "6810d53802e2a794a2d9e199c1529bb166adaf6e28ad4758bf29e60c2a51b815",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds"
+      ]
+    },
+    "041 IMG_9E26FB918CAC-44.webp": {
+      "sha256": "4cd1da68a0a3e9c618adc00f60b80f8e11502e2bd258a5f733e642b4ea8f6f25",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas"
+      ]
+    },
+    "042 IMG_9E26FB918CAC-45.webp": {
+      "sha256": "05730b8b6356b059d0f96fcb7627d77a3abfbbd44f81053675438e4580db524d",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas"
+      ]
+    },
+    "043 IMG_9E26FB918CAC-46.webp": {
+      "sha256": "5f8c9ebb5e30b823e5379072bdfa571b8b30c312c9ac1153605daecb7c767ffb",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "044 IMG_9E26FB918CAC-47.webp": {
+      "sha256": "56455153c9282ac38e8392776c01bf82d64ad73090ed40db587603d1fb776589",
+      "categories": [
+        "Cabinets & Storage",
+        "Living Room Furniture",
+        "TV Units"
+      ]
+    },
+    "045 IMG_9E26FB918CAC-48.webp": {
+      "sha256": "1600a3ff67205e7e2c37c6ee88ab303d9717326ffb75ac4fb35359373c86f5f7",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Wardrobes"
+      ]
+    },
+    "046 IMG_9E26FB918CAC-49.webp": {
+      "sha256": "33fd04b90fce987154c3c7d57001156a45e482ebe6b0b80fd5c630422223926a",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Cabinets & Storage",
+        "Chairs",
+        "Tables"
+      ]
+    },
+    "047 IMG_9E26FB918CAC-50.webp": {
+      "sha256": "8b34e16e20a67255f4f6a5137022c759ea0033cddc58535c427ab44fb14c1257",
+      "categories": [
+        "Bedroom Furniture",
+        "Chairs",
+        "Office Furniture",
+        "Tables"
+      ]
+    },
+    "048 IMG_9E26FB918CAC-51.webp": {
+      "sha256": "6b4ada61c94433fb2caa7ea7b214647dab1515d57198c8cb1b1200e5b188dfd9",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Wardrobes"
+      ]
+    },
+    "049 IMG_9E26FB918CAC-52.webp": {
+      "sha256": "8966220688570b1ff7824f39acc1fcbe2322b0747c687c604299fa89d51fee93",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Sofas"
+      ]
+    },
+    "050 IMG_9E26FB918CAC-53.webp": {
+      "sha256": "42243b537b758ab72b8e11e4b828c0a5e791f524f34b9f3c69b5a8f524dba543",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds"
+      ]
+    },
+    "051 IMG_9E26FB918CAC-54.webp": {
+      "sha256": "24c6b22136ba7db433525e392be294e26a8f27b38df33ec8fba2ec81f4563b04",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas"
+      ]
+    },
+    "052 IMG_9E26FB918CAC-55.webp": {
+      "sha256": "268f88abe34fad20f308557f4a9198b6791fe2b1bb923de2b6fc3f7e57dc0db0",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "053 IMG_9E26FB918CAC-56.webp": {
+      "sha256": "92cfc0c53cbec4d12cf7ae8b321d5f606894aa8eb7f53dc676a68323a6736f75",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "054 IMG_9E26FB918CAC-57.webp": {
+      "sha256": "4db0cd851e66425697334f257fb8912d72e17e88895c8e87a75bd9f2c3267f9a",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "055 IMG_9E26FB918CAC-58.webp": {
+      "sha256": "848cc44b3a79dee7999f277c5db793dacb794394d52ee28e14f3cf9b59d7eb30",
+      "categories": [
+        "Chairs",
+        "Dining Furniture",
+        "Tables"
+      ]
+    },
+    "056 IMG_9E26FB918CAC-59.webp": {
+      "sha256": "8476cbc41fda66baed2f915dddcf8c939e5acc8f4000d20b528d10dba222c11f",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Chairs",
+        "Sofas"
+      ]
+    },
+    "057 IMG_9E26FB918CAC-60.webp": {
+      "sha256": "587370a2a81331788e75a84e29047d690b2ad2787caf2d9a76e814f380000965",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Wardrobes"
+      ]
+    },
+    "058 IMG_9E26FB918CAC-61.webp": {
+      "sha256": "8a10ec52840da48ad10ad0b6b3189bd339e9c00af603d88fb7eb9c84869f6640",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Cabinets & Storage",
+        "Tables"
+      ]
+    },
+    "059 IMG_9E26FB918CAC-62.webp": {
+      "sha256": "eedd13e50edaab9b54d4ae2a9fec4cfc46452f0aaf6314f3cf5686810ab629ee",
+      "categories": [
+        "Chairs",
+        "Sofas"
+      ]
+    },
+    "060 IMG_9E26FB918CAC-63.webp": {
+      "sha256": "ac5c55ee0f777dbd74d655fcf3f83604798b30ca3b36bbc24f539a4319349b6c",
+      "categories": [
+        "Bedroom Furniture",
+        "Cabinets & Storage"
+      ]
+    },
+    "061 IMG_9E26FB918CAC-64.webp": {
+      "sha256": "f8f4b7410872457fc1ea8d724f6c250cd69e445f048539ab43340aa20fda3e58",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Sofas"
+      ]
+    },
+    "062 IMG_9E26FB918CAC-65.webp": {
+      "sha256": "8afe97e03d2d541e934984ba2be2f36a200d5919b7948325725ad469b1f3a466",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds"
+      ]
+    },
+    "063 IMG_9E26FB918CAC-66.webp": {
+      "sha256": "d702cffe02a03d8069d422bf9ae6feea7447968d2c5f26b352de54621c078d01",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Wardrobes"
+      ]
+    },
+    "064 IMG_9E26FB918CAC-67.webp": {
+      "sha256": "6f4f815cab39760b5a7c25652f45ebcaadadde482f0ee94ff18affc49e23293f",
+      "categories": [
+        "Chairs",
+        "Dining Furniture",
+        "Tables"
+      ]
+    },
+    "065 IMG_9E26FB918CAC-68.webp": {
+      "sha256": "8f8f0a41735190a0ed9d1554032d8008ce1a6ebcc4dc225ee71d938392fbf498",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "066 IMG_9E26FB918CAC-69.webp": {
+      "sha256": "73117a9f75ceb1ff1df2cb78367dd4316687a11649dc99b59e4700188d747d4a",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Wardrobes"
+      ]
+    },
+    "067 IMG_9E26FB918CAC-70.webp": {
+      "sha256": "90ffd79ee57ab479501f3305dc76918d0b799e09c8b6261fd4723d6db60ccbc0",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Sofas",
+        "TV Units",
+        "Tables"
+      ]
+    },
+    "068 IMG_9E26FB918CAC-71.webp": {
+      "sha256": "6213b9925acc9c412de143f133d7878e5c1297504b39a2822715cb5602b66740",
+      "categories": [
+        "Cabinets & Storage",
+        "Chairs",
+        "Dining Furniture",
+        "Tables"
+      ]
+    },
+    "069 IMG_9E26FB918CAC-72.webp": {
+      "sha256": "e84e220bcca32daccc5934c57b77dd99e1cd16b7c17f2d3b27029d640cbac983",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "070 IMG_9E26FB918CAC-73.webp": {
+      "sha256": "2fa27bffc82b346d4c928ded5e78a0b2bddc23d064fa7ff80ca39cd29c163ff2",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Sofas",
+        "TV Units",
+        "Tables"
+      ]
+    },
+    "071 IMG_9E26FB918CAC-74.webp": {
+      "sha256": "117adedc47abec8c5eba638ad692045e303bd5395136258677ecba53510219f2",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas"
+      ]
+    },
+    "072 IMG_9E26FB918CAC-75.webp": {
+      "sha256": "ec54d47714d3c33d78e3f8c515db4306a08495193407e5badcc36889944f51a6",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "073 IMG_9E26FB918CAC-76.webp": {
+      "sha256": "3a2c7224a9ec219a0ffe3e6830d3ea42c3b1969b8ed9e1aaba8df41e76bda23b",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Office Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "074 IMG_9E26FB918CAC-77.webp": {
+      "sha256": "564f4be5107c16994e70fb5fca16fe44e327a680f2136c84026fc26b911af734",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Cabinets & Storage",
+        "Chairs"
+      ]
+    },
+    "075 IMG_9E26FB918CAC-78.webp": {
+      "sha256": "aed94358846e854cdb98915c95d3d642e4d0b81a4a2953b9c587e086b7c752bd",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Chairs",
+        "Sofas"
+      ]
+    },
+    "076 IMG_9E26FB918CAC-79.webp": {
+      "sha256": "c6ae4704526b2dce913d881055ad9578b12a98e96bffc91d788383e56331dbb1",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Chairs",
+        "Sofas"
+      ]
+    },
+    "077 IMG_9E26FB918CAC-80.webp": {
+      "sha256": "0ccaf5c37758198dbeccce0d38d6bae9cd4afcbb82fb154bbddf58f633a464f7",
+      "categories": [
+        "Cabinets & Storage",
+        "Chairs",
+        "Dining Furniture",
+        "Living Room Furniture",
+        "Sofas",
+        "TV Units",
+        "Tables"
+      ]
+    },
+    "078 IMG_9E26FB918CAC-81.webp": {
+      "sha256": "c9d955fc6b161ae2f154ee7f8aa0e9039b986f66d97782eb510cce203bad2567",
+      "categories": [
+        "Cabinets & Storage"
+      ]
+    },
+    "079 IMG_9E26FB918CAC-82.webp": {
+      "sha256": "290f465998fc0f710a6d1d0416dd71a81092d1bb8b6aac94e7d7fd1894698490",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "080 IMG_9E26FB918CAC-83.webp": {
+      "sha256": "a57286e5b9bc8e6f91d8b92c774aa9a18531d605562dc9e6f8e6b66ee477d92e",
+      "categories": [
+        "Cabinets & Storage",
+        "Chairs",
+        "Office Furniture",
+        "Tables"
+      ]
+    },
+    "081 IMG_9E26FB918CAC-84.webp": {
+      "sha256": "dd2ca635fe4d5ad155c58469484c9071405b6561931fc6633bb556233a72bb10",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "082 IMG_9E26FB918CAC-85.webp": {
+      "sha256": "0364ea2ae6bda4147664243b187c9ce2ef739f99f6ecee0f71fe4663adbf3255",
+      "categories": [
+        "Cabinets & Storage",
+        "Living Room Furniture",
+        "TV Units"
+      ]
+    },
+    "083 IMG_9E26FB918CAC-86.webp": {
+      "sha256": "a5796b33cb0154e800d4d331a661bbaf470cc111ac45690f64b45e0b83f81613",
+      "categories": [
+        "Chairs",
+        "Dining Furniture",
+        "Tables"
+      ]
+    },
+    "084 IMG_9E26FB918CAC-87.webp": {
+      "sha256": "d94aed1e288689f63cb43b7b5e6e4704ad1ec5414844f159d78b45b911f39c7e",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Chairs"
+      ]
+    },
+    "085 IMG_9E26FB918CAC-88.webp": {
+      "sha256": "3b62bccde82e51be2c61c09217daac38193df8cb60929f7d3ffb1ce07b44601a",
+      "categories": [
+        "Chairs",
+        "Dining Furniture",
+        "TV Units",
+        "Tables"
+      ]
+    },
+    "086 IMG_9E26FB918CAC-89.webp": {
+      "sha256": "b7faabdf057770967b67295ee053afa172e5c14d79ddfb62a13b9aa3d14e4bdd",
+      "categories": [
+        "Bedroom Furniture",
+        "Cabinets & Storage",
+        "Wardrobes"
+      ]
+    },
+    "087 IMG_9E26FB918CAC-90.webp": {
+      "sha256": "866c1da23f5ee2f6a58d3a29ca485a2ad25fc7372a01eead3b02a31f74f42333",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "088 IMG_9E26FB918CAC-91.webp": {
+      "sha256": "245c1a549797865f644670b55bdda66aeb29bbb0c5df82003e644f99bc3f25b9",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "089 IMG_9E26FB918CAC-92.webp": {
+      "sha256": "914bedec225195ba40c6a34337120d997bd1e6dbd58e3149b0f89ab067d72f44",
+      "categories": [
+        "Chairs",
+        "Office Furniture"
+      ]
+    },
+    "090 IMG_9E26FB918CAC-93.webp": {
+      "sha256": "038ad67dade48fb59a044232475149405d1cc62af8887f2282ee7194af4b3d92",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "091 IMG_9E26FB918CAC-94.webp": {
+      "sha256": "b2eef9259d0e6d47f13814caeed72d067b0ad446b7e35fc89bd8b1dcfa5cc1ce",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Cabinets & Storage",
+        "Chairs",
+        "Office Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "092 IMG_9E26FB918CAC-95.webp": {
+      "sha256": "10e15f1593b62f4f44c53401f43e3578d12a37b02c0e5fe438ad2371625ac6e2",
+      "categories": [
+        "Chairs",
+        "Dining Furniture",
+        "Tables"
+      ]
+    },
+    "093 IMG_9E26FB918CAC-96.webp": {
+      "sha256": "bc496877952bf72ec51fedfb26d57219f39863584b6dd34b50b9ecb5281395fd",
+      "categories": [
+        "Chairs",
+        "Dining Furniture",
+        "Tables"
+      ]
+    },
+    "094 IMG_9E26FB918CAC-97.webp": {
+      "sha256": "e8e806c4a363d24eb7dc42e3e13a15097cad0bc37afae13e51ef6a96293d9d8a",
+      "categories": [
+        "Chairs",
+        "Dining Furniture",
+        "Tables"
+      ]
+    },
+    "095 IMG_9E26FB918CAC-98.webp": {
+      "sha256": "dd77ad84bb98d60746fd6c8ac56970eed2378224513e665b4b97d9526d634cb3",
+      "categories": [
+        "Chairs",
+        "Dining Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "096 IMG_9E26FB918CAC-99.webp": {
+      "sha256": "43311614eb42641e87055e8877ba8ca853aa83c533986668a7643aaadeb15bd6",
+      "categories": [
+        "Chairs",
+        "Dining Furniture",
+        "Tables"
+      ]
+    }
+  }
 }

@@ -14,5 +14,83 @@
     "Living Room Furniture",
     "Other"
   ],
-  "images": {}
+  "images": {
+    "1.webp": {
+      "sha256": "a9657d0e6c39acf2edddf6b359e39db9ab6a31aa312ed91bf130c8fedc4621fc",
+      "categories": [
+        "Chairs",
+        "Dining Furniture",
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "10.webp": {
+      "sha256": "085858691ff73aab80175c9a9b43f481c2b730a6f367c657569cf5e176e05922",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Tables"
+      ]
+    },
+    "2.webp": {
+      "sha256": "ac487a05e547ab92616f3fece39680efd848ece6e8350226b43a8f3879160fbd",
+      "categories": [
+        "Chairs",
+        "Dining Furniture",
+        "Tables"
+      ]
+    },
+    "3.webp": {
+      "sha256": "c52dd90ade9a84562618ed3b6b8d6dc60c81295d2a788b060fcf5faa4bd5125d",
+      "categories": [
+        "Tables"
+      ]
+    },
+    "4.webp": {
+      "sha256": "0ee01af95e35c9e2359b5994e5fde090d084f691eef5786eb6925205afd86c56",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "5.webp": {
+      "sha256": "bdb2d65c836cdff12dedaa7121111958b64a15c6d0e44da5cc3acd63e638ab83",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Tables"
+      ]
+    },
+    "6.webp": {
+      "sha256": "6dd2ac4210dde5467aca45fbe451dbcd1b08a6507c4c6bd4674b767390b0645a",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas"
+      ]
+    },
+    "7.webp": {
+      "sha256": "a18a5ea3b5e8f136fd126a82cafe7ba24746f681ce357c3ece355166a4d0aaf0",
+      "categories": [
+        "Living Room Furniture",
+        "Sofas"
+      ]
+    },
+    "8.webp": {
+      "sha256": "bf99086727a331f7aa60d9a5845f94fd20a46a7a92921ddbfbef2ef37a8a2d05",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Cabinets & Storage"
+      ]
+    },
+    "9.webp": {
+      "sha256": "a3e42b31d38729c88857a9b2093d8c439709d8d37148543ac533c569246b8ca0",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds"
+      ]
+    }
+  }
 }
