@@ -71,7 +71,7 @@ async function loadVideos(){
   videos.forEach((file,index)=>{
    const card=document.createElement("article");card.className="video-card";
    const serial=document.createElement("span");serial.className="media-serial";serial.textContent=(file.name.match(/^([0-9]{3}) /)||[])[1]||String(index+1).padStart(3,"0");
-   const player=document.createElement("video");player.controls=true;player.playsInline=true;player.preload="metadata";const thumbnailName=file.name.slice(0,file.name.lastIndexOf("."));player.poster="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/video-thumbnails/"+encodeURIComponent(thumbnailName)+".webp";player.src=file.download_url;player.setAttribute("aria-label",file.name);
+   const player=document.createElement("video");player.controls=true;player.playsInline=true;player.preload="metadata";const thumbnailName=file.name.replace(/^\\d{3}\\s+/, "").slice(0,file.name.replace(/^\\d{3}\\s+/, "").lastIndexOf("."));player.poster="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/video-thumbnails/"+encodeURIComponent(thumbnailName)+".webp";player.src=file.download_url;player.setAttribute("aria-label",file.name);
    const title=document.createElement("p");title.className="video-title";title.textContent=file.name.slice(0,file.name.lastIndexOf("."));
    player.addEventListener("play",()=>videoGallery.querySelectorAll("video").forEach(other=>{if(other!==player)other.pause();}));
    card.append(serial,player);videoGallery.appendChild(card);
