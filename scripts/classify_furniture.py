@@ -86,7 +86,7 @@ def classify_folder(folder, output):
             "errors": errors,
         }
         output.write_text(
-            json.dumps(data, ensure_ascii=False, indent=2) + "\\n",
+            json.dumps(data, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8"
         )
 
