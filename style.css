@@ -150,3 +150,15 @@ footer .logo:hover{letter-spacing:.02em}
  .inspiration-lightbox{padding:20px}
  .inspiration-lightbox img{max-width:92vw;max-height:80vh}
 }
+
+
+/* Preserve native video proportions: portrait videos should not show side bars */
+.video-card video,
+.inspiration-video-grid video{
+  width:100%;
+  height:auto;
+  aspect-ratio:auto;
+  object-fit:contain;
+  background:transparent;
+  max-height: min(78vh, 760px);
+}
