@@ -116,3 +116,37 @@ footer .logo:hover{letter-spacing:.02em}
 .help-close:hover{color:#25251f}
 @media(max-width:600px){.help-widget{right:14px;bottom:14px}.help-teaser{padding:12px 12px 12px 15px;font-size:10px}.help-panel{width:min(278px,calc(100vw - 28px));padding:20px 18px 17px}}
 @media(prefers-reduced-motion:reduce){.help-widget{transition:none}}
+
+
+/* CASA Design Inspiration page */
+.inspiration-intro{padding:82px 5.5% 48px;background:#eae6de}
+.inspiration-intro .eyebrow{margin-bottom:18px}
+.inspiration-intro h1{font:400 clamp(48px,6vw,78px)/.98 "Playfair Display",serif;letter-spacing:-.055em;margin:0 0 22px}
+.inspiration-intro h1 em{color:var(--accent);font-weight:400}
+.inspiration-intro>p:last-child{max-width:520px;color:var(--muted);font-size:13px;line-height:1.9;margin:0}
+.inspiration-gallery-section{padding:38px 5.5% 90px;background:#eae6de}
+.inspiration-gallery{column-count:3;column-gap:18px}
+.inspiration-card{display:inline-block;width:100%;margin:0 0 20px;break-inside:avoid;background:transparent;border:0;padding:0;text-align:left;cursor:zoom-in;overflow:hidden}
+.inspiration-card img{display:block;width:100%;height:auto;transition:transform .8s var(--motion-ease),filter .5s}
+.inspiration-card:hover img{transform:scale(1.025);filter:brightness(.93)}
+.inspiration-empty{padding:70px 15px;text-align:center;color:var(--muted);font-size:12px;line-height:1.9}
+.inspiration-videos{padding:82px 5.5% 95px;background:var(--paper)}
+.inspiration-videos .section-head{margin-bottom:24px}
+.inspiration-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.inspiration-video-grid video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#171713}
+.inspiration-note{padding:20px 5.5%;font-size:10px;line-height:1.8;color:var(--muted);background:var(--paper);border-top:1px solid var(--line)}
+.inspiration-lightbox{position:fixed;inset:0;z-index:12;background:rgba(17,18,16,.96);display:flex;align-items:center;justify-content:center;padding:45px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s}
+.inspiration-lightbox.open{opacity:1;visibility:visible;pointer-events:auto}
+.inspiration-lightbox img{max-width:90vw;max-height:88vh;object-fit:contain}
+.inspiration-lightbox button{position:absolute;top:15px;right:25px;border:0;background:none;color:#fff;font-size:36px;cursor:pointer}
+@media(max-width:760px){
+ .inspiration-intro{padding:60px 5% 34px}
+ .inspiration-gallery-section{padding:28px 5% 65px}
+ .inspiration-gallery{column-count:2;column-gap:10px}
+ .inspiration-card{margin-bottom:12px}
+ .inspiration-videos{padding:62px 5% 70px}
+ .inspiration-video-grid{grid-template-columns:1fr;gap:22px}
+ .inspiration-note{padding:18px 5%}
+ .inspiration-lightbox{padding:20px}
+ .inspiration-lightbox img{max-width:92vw;max-height:80vh}
+}
