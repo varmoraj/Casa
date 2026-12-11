@@ -117,9 +117,9 @@ for file in "${files[@]}"; do
   suffix=2
   while printf '%s\n' "$remote_names" | grep -Fqx -- "$name"; do
     if [[ "$original_name" == *.* ]]; then
-      name="\${original_name%.*}_upload\${suffix}.\${original_name##*.}"
+      name="${original_name%.*}_upload${suffix.${original_name##*.}"
     else
-      name="\${original_name}_upload\${suffix}"
+      name="${original_name}_upload${suffix"
     fi
     suffix=$((suffix + 1))
   done
