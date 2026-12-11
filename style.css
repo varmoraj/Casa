@@ -391,3 +391,18 @@ nav.collection-float-nav.is-hidden{transform:translate(-50%,12px)!important}
 @media(max-width:760px){
  nav.collection-float-nav{bottom:14px!important;gap:16px!important;padding:10px 17px!important}
 }
+
+
+/* Subtle source/file/category label shown only inside image zoom viewers */
+.lightbox-meta,.inspiration-lightbox .lightbox-meta{
+ position:absolute;top:18px;left:18px;z-index:3;
+ max-width:calc(100vw - 36px);padding:7px 10px;
+ border:1px solid rgba(255,255,255,.2);border-radius:5px;
+ background:rgba(20,20,18,.48);color:rgba(255,255,255,.9);
+ font:500 10px/1.45 "DM Sans",sans-serif;letter-spacing:.035em;
+ overflow-wrap:anywhere;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+ pointer-events:none;
+}
+@media(max-width:760px){
+ .lightbox-meta,.inspiration-lightbox .lightbox-meta{top:12px;left:12px;max-width:calc(100vw - 24px);font-size:9px;padding:6px 8px}
+}
