@@ -342,3 +342,52 @@ footer .logo:hover{letter-spacing:.02em}
 @media(max-width:760px){
  .inspiration-float-nav{bottom:14px!important;gap:16px!important;padding:10px 17px!important}
 }
+
+
+/* Fix: keep the Collection floating capsule horizontal on phones */
+nav.collection-float-nav{
+ position:fixed!important;
+ left:50%!important;
+ right:auto!important;
+ top:auto!important;
+ bottom:22px!important;
+ z-index:20!important;
+ width:max-content!important;
+ max-width:calc(100vw - 28px)!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:nowrap!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:15px!important;
+ padding:10px 16px!important;
+ border:1px solid rgba(37,37,31,.14)!important;
+ border-radius:999px!important;
+ background:rgba(244,241,235,.96)!important;
+ box-shadow:0 8px 30px rgba(30,28,23,.13)!important;
+ backdrop-filter:blur(16px)!important;
+ -webkit-backdrop-filter:blur(16px)!important;
+ writing-mode:horizontal-tb!important;
+ transform:translateX(-50%)!important;
+}
+nav.collection-float-nav a{
+ display:inline-flex!important;
+ flex:0 0 auto!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:auto!important;
+ height:auto!important;
+ min-height:0!important;
+ padding:0!important;
+ writing-mode:horizontal-tb!important;
+ white-space:nowrap!important;
+}
+nav.collection-float-nav>span{display:block!important;flex:0 0 1px!important;width:1px!important;height:16px!important}
+nav.collection-float-nav.is-hidden{transform:translate(-50%,12px)!important}
+@media(max-width:760px){
+ nav.collection-float-nav{bottom:14px!important;gap:16px!important;padding:10px 17px!important}
+}
