@@ -1,39 +1,35 @@
 # CASA Inspiration Uploader (macOS)
 
-This uploader sends photos and videos from:
+The uploader reads files from `~/Downloads/casawebdata` and uploads directly to GitHub using the GitHub API.
 
-`~/Downloads/casawebdata`
+**It does not clone or download the CASA repository to your Mac.** It does not make a second local copy of your photos/videos. It creates GitHub commits in batches of 10 files.
 
-to the CASA GitHub repository:
+Destinations:
 - Photos: `inspiration-media/`
 - Videos: `inspiration-videos/`
 
-It creates a Git commit for every 10 new files, then pushes the commits together. GitHub Actions then handles serial numbering, manifests, video thumbnails, and AI categorization.
-
 ## One-time setup
 
-1. Install GitHub CLI from https://cli.github.com/
-2. Open Terminal and run:
-   `gh auth login`
-3. Choose GitHub.com, HTTPS, and complete browser sign-in.
-4. Ensure the folder `~/Downloads/casawebdata` exists and put your inspiration photos/videos inside.
-5. Download `Upload-to-CASA.command` from this folder in the CASA repository to your Mac (for example, Downloads).
-6. In Terminal, run:
-   `chmod +x ~/Downloads/Upload-to-CASA.command`
-   (Change the path if you saved it somewhere else.)
+1. Install GitHub CLI: https://cli.github.com/
+2. Sign in using `gh auth login` and choose GitHub.com, browser login, HTTPS.
+3. Install jq if it is not already available: `brew install jq`
+4. Create `~/Downloads/casawebdata` and put inspiration photos/videos directly inside it.
+5. Download `Upload-to-CASA.command` to Downloads.
+6. Run in Terminal: `chmod +x ~/Downloads/Upload-to-CASA.command`
 
 ## Every upload
 
-Double-click `Upload-to-CASA.command`, review the number of files found, and type `y` to confirm. It checks for duplicates, uploads in batches of 10, and leaves all original files in `casawebdata`.
+Double-click `Upload-to-CASA.command` or run it from Terminal. Review the file count and type `y` to confirm.
 
 Supported images: JPG, JPEG, PNG, WEBP, GIF, AVIF  
 Supported videos: MP4, MOV, WEBM, OGG
 
-Files larger than 100 MB are skipped because of GitHub's standard file-size limit. If a filename already exists with different contents, the uploader adds a short hash to the new filename rather than overwriting the existing file.
+Files over 50 MB are skipped. If a filename already exists in the destination folder on GitHub, it is skipped rather than overwritten. The script does not delete or move original files.
 
-## Important
+## Privacy and storage
 
-- This script uses your local GitHub CLI sign-in; it does not contain or ask for a GitHub token.
-- The Mac must have internet access.
-- Do not put unrelated files in `casawebdata`.
-- Original source files are never deleted.
+- Uses your local GitHub CLI authentication; no token is embedded in the script.
+- No local CASA repository clone is created.
+- No local media duplicate is created by the uploader.
+- GitHub receives the files you explicitly approve for upload.
+- GitHub Actions handles serial numbering, manifest refresh, video thumbnails, and AI categorization after upload.
