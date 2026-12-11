@@ -14,7 +14,6 @@ function renderContact(){
   line.append(call,document.createTextNode(" · "),wa);phones.appendChild(line);
  });
  const email=document.querySelector("#contact-email");email.replaceChildren();const mail=document.createElement("a");mail.href="mailto:"+details.email;mail.textContent=details.email;email.appendChild(mail);
- document.querySelector("#contact-address").textContent=details.address;
  const map=document.querySelector("#contact-map");map.href=details.map;
 }
 renderContact();
