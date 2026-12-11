@@ -1,6 +1,7 @@
 #!/bin/bash
 # CASA Inspiration Uploader for macOS.
-# Uploads directly through GitHub API. Does NOT clone/download the CASA repository.
+# Direct GitHub API uploader: never clones, initializes, or creates a local CASA repository.
+# Reads original media in ~/Downloads/casawebdata and streams each file to GitHub.
 
 set -euo pipefail
 
@@ -14,8 +15,9 @@ echo "========================================"
 echo "     CASA DIRECT INSPIRATION UPLOADER"
 echo "========================================"
 echo ""
-echo "No CASA repository will be downloaded to this Mac."
-echo "Only files inside: $SOURCE_DIR"
+echo "DIRECT API MODE: no local CASA repository/folder will be created."
+echo "No git clone, git init, or local repository copy is used."
+echo "Only reads original files inside: $SOURCE_DIR"
 echo ""
 
 if [ ! -d "$SOURCE_DIR" ]; then
@@ -24,7 +26,7 @@ if [ ! -d "$SOURCE_DIR" ]; then
   exit 1
 fi
 
-for cmd in gh git jq base64 shasum; do
+for cmd in gh jq base64; do
   if ! command -v "$cmd" >/dev/null 2>&1; then
     echo "Required command not found: $cmd"
     read -r -p "Press Return to close..."
@@ -55,7 +57,8 @@ fi
 echo "Found ${#files[@]} media files."
 echo "They will be uploaded in batches of $BATCH_SIZE directly to GitHub."
 echo "Files over 50 MB will be skipped."
-echo "No local repository clone or local media copy will be created."
+echo "No local repository clone, folder, or duplicate media copy will be created."
+echo "The uploader only reads source files and sends them directly to GitHub."
 echo ""
 read -r -p "Start uploading to CASA Inspiration? (y/N): " answer
 case "$answer" in
@@ -144,7 +147,8 @@ fi
 echo ""
 echo "Upload complete. New files uploaded: $uploaded"
 echo "Skipped: $skipped"
-echo "Original files remain in $SOURCE_DIR."
+echo "Original files remain untouched in $SOURCE_DIR."
+echo "No CASA repository folder was created on this Mac."
 echo "GitHub Actions will handle numbering, manifests, thumbnails and AI categorization."
 echo "Website: https://varmoraj.github.io/Casa/inspiration.html"
 echo ""
