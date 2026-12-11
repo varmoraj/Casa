@@ -1,5 +1,5 @@
 const OWNER="varmoraj",REPO="Casa",FOLDER="media";
-const gallery=document.querySelector("#gallery"),message=document.querySelector("#message"),count=document.querySelector("#count"),box=document.querySelector("#lightbox"),boxImg=box.querySelector("img");
+const gallery=document.querySelector("#gallery"),message=document.querySelector("#message"),count=document.querySelector("#count"),box=document.querySelector("#lightbox"),boxImg=box.querySelector("img"),boxMeta=box.querySelector(".lightbox-meta");
 let images=[],allImages=[],current=0,activeCategory="ALL",categoryData={};
 document.querySelector("#year").textContent=new Date().getFullYear();
 function renderContact(){
@@ -44,7 +44,7 @@ function applyCategoryFilter(category){
  images.forEach((item,index)=>{const button=document.createElement("button");button.className="gallery-card";button.type="button";button.style.animationDelay=Math.min(index*55,550)+"ms";const serial=document.createElement("span");serial.className="media-serial";serial.textContent=/^\d{3} /.test(item.name)?item.name.slice(0,3):String(allImages.indexOf(item)+1).padStart(3,"0");const img=document.createElement("img");img.src=item.download_url;img.alt=item.name.replace(/[-_]/g," ").replace(/\.[^.]+$/,"");img.loading="lazy";img.decoding="async";button.append(serial,img);button.addEventListener("click",()=>openImage(index));gallery.appendChild(button);});
  const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}})},{threshold:.08,rootMargin:"0px 0px 70px 0px"});gallery.querySelectorAll(".gallery-card").forEach((card,index)=>{card.style.transitionDelay=(index%6)*65+"ms";observer.observe(card);});
 }
-function openImage(i){current=i;boxImg.src=images[i].download_url;boxImg.alt=images[i].name;const serial=(images[i].name.match(/^([0-9]{3})\s+/)||[])[1]||String(i+1).padStart(3,"0");box.querySelector("small").textContent=serial+" / "+String(images.length).padStart(3,"0");box.classList.add("open");document.body.style.overflow="hidden";}
+function openImage(i){current=i;boxImg.src=images[i].download_url;boxImg.alt=images[i].name;const serial=(images[i].name.match(/^([0-9]{3})\s+/)||[])[1]||String(i+1).padStart(3,"0");box.querySelector("small").textContent=serial+" / "+String(images.length).padStart(3,"0");const categories=categoryData[images[i].name]?.categories||[];boxMeta.textContent="CASA COLLECTION · "+images[i].name+" · "+(categories[0]||"Uncategorized");box.classList.add("open");document.body.style.overflow="hidden";}
 function closeImage(){box.classList.remove("open");document.body.style.overflow="";}
 function moveImage(d){openImage((current+d+images.length)%images.length);}
 box.querySelector(".close").addEventListener("click",closeImage);box.querySelector(".prev").addEventListener("click",()=>moveImage(-1));box.querySelector(".next").addEventListener("click",()=>moveImage(1));box.addEventListener("click",e=>{if(e.target===box)closeImage();});
