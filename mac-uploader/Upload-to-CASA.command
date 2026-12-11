@@ -59,7 +59,7 @@ while IFS= read -r -d '' file; do
 done < <(find "$SOURCE_DIR" -maxdepth 1 -type f \( \
   -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' -o -iname '*.avif' -o \
   -iname '*.mp4' -o -iname '*.mov' -o -iname '*.webm' -o -iname '*.ogg' \
-  \) -print0 | sort -z)
+  \) -print0)
 
 if [ "${#files[@]}" -eq 0 ]; then
   echo "No supported photo or video files found in $SOURCE_DIR"
