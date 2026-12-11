@@ -228,6 +228,87 @@
         "Cabinets & Storage",
         "Chairs"
       ]
+    },
+    "028 2025-10-30_08-13-07_UTC.webp": {
+      "sha256": "fa4876e460e333f6c1e56da470e9603c7f1586e111e4995312e1bb0542256008",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "029 2025-11-05_13-30-38_UTC.webp": {
+      "sha256": "c133b43c41fb17446553516b23da3f114cbf33f804d2ae69d65eae4e399b097c",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
+    },
+    "030 2025-11-06_13-00-39_UTC.webp": {
+      "sha256": "ce4a9a1431c9fa372471d4b09bf7ec474473f1b5e070c9e574c9c4211e06f04d",
+      "categories": [
+        "Bedroom Furniture",
+        "Cabinets & Storage",
+        "Wardrobes"
+      ]
+    },
+    "031 2025-11-18_19-09-23_UTC.webp": {
+      "sha256": "82b7834d71e4a2ac635c48dff73c95a972b58d7230a745d513095142a8cbffb2",
+      "categories": [
+        "Bedroom Furniture",
+        "Cabinets & Storage",
+        "Wardrobes"
+      ]
+    },
+    "032 2025-11-19_15-54-22_UTC_4.webp": {
+      "sha256": "82183149dc5ef41e02b9714209d43969ab8e5658336b08ef97e69ecab9ab2060",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Cabinets & Storage"
+      ]
+    },
+    "033 2026-05-03_16-05-09_UTC_1.webp": {
+      "sha256": "5ccbcb6dfbbe92a4a568e432ac1e767ed722416326c9329898c97fb3923eebc4",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds"
+      ]
+    },
+    "034 2026-05-03_16-05-09_UTC_2.webp": {
+      "sha256": "2e6f69d1c757f767530acc11f125f7b3e9b02feef5de76dae2d864743c71c34d",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Tables"
+      ]
+    },
+    "035 2026-05-03_16-05-09_UTC_3.webp": {
+      "sha256": "e3ca614d04e114af028fb18703ba3caca8639ecde7b455182877755eebb74d00",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds"
+      ]
+    },
+    "036 2026-05-03_16-05-09_UTC_4.webp": {
+      "sha256": "758e9bc4fdfdc5e323917ee06feccc30691b890e0fb75f19b8740ea8e6e09592",
+      "categories": [
+        "Bedroom Furniture",
+        "Beds",
+        "Cabinets & Storage"
+      ]
+    },
+    "037 2026-05-07_16-06-33_UTC.webp": {
+      "sha256": "34522e70a4cba48a74f14b421bcdc6d6706cd664ffd7918a6aeb4fb567ec1409",
+      "categories": [
+        "Chairs",
+        "Living Room Furniture",
+        "Sofas",
+        "Tables"
+      ]
     }
   },
   "errors": {}
