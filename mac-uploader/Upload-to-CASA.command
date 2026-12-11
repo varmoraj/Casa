@@ -1,58 +1,43 @@
 #!/bin/bash
-# CASA Inspiration Uploader for macOS
-# Double-click this file to upload files from ~/Downloads/casawebdata.
+# CASA Inspiration Uploader for macOS.
+# Uploads directly through GitHub API. Does NOT clone/download the CASA repository.
 
 set -euo pipefail
 
 SOURCE_DIR="$HOME/Downloads/casawebdata"
-REPO_DIR="$HOME/CASA-uploader-repo"
 REPO="varmoraj/Casa"
 BATCH_SIZE=10
+MAX_BYTES=50000000
 
 echo ""
 echo "========================================"
-echo "        CASA INSPIRATION UPLOADER"
+echo "     CASA DIRECT INSPIRATION UPLOADER"
 echo "========================================"
+echo ""
+echo "No CASA repository will be downloaded to this Mac."
+echo "Only files inside: $SOURCE_DIR"
 echo ""
 
 if [ ! -d "$SOURCE_DIR" ]; then
   echo "Folder not found: $SOURCE_DIR"
-  echo "Please create Downloads/casawebdata and put your inspiration photos/videos inside."
   read -r -p "Press Return to close..."
   exit 1
 fi
 
-if ! command -v git >/dev/null 2>&1; then
-  echo "Git is required. Install Xcode Command Line Tools by running: xcode-select --install"
-  read -r -p "Press Return to close..."
-  exit 1
-fi
-
-if ! command -v gh >/dev/null 2>&1; then
-  echo "GitHub CLI (gh) is required."
-  echo "Install it from https://cli.github.com/ then run: gh auth login"
-  read -r -p "Press Return to close..."
-  exit 1
-fi
+for cmd in gh git jq base64 shasum; do
+  if ! command -v "$cmd" >/dev/null 2>&1; then
+    echo "Required command not found: $cmd"
+    read -r -p "Press Return to close..."
+    exit 1
+  fi
+done
 
 if ! gh auth status >/dev/null 2>&1; then
-  echo "Please sign in to GitHub first by running: gh auth login"
+  echo "Please sign in first: gh auth login"
   read -r -p "Press Return to close..."
   exit 1
 fi
 
-if [ ! -d "$REPO_DIR/.git" ]; then
-  echo "Downloading CASA repository for the first time..."
-  gh repo clone "$REPO" "$REPO_DIR"
-else
-  echo "Updating local CASA repository..."
-  git -C "$REPO_DIR" pull --rebase origin main
-fi
-
-git -C "$REPO_DIR" config user.name >/dev/null 2>&1 || git -C "$REPO_DIR" config user.name "CASA Uploader"
-git -C "$REPO_DIR" config user.email >/dev/null 2>&1 || git -C "$REPO_DIR" config user.email "102030526+varmoraj@users.noreply.github.com"
-
-shopt -s nullglob
 files=()
 while IFS= read -r -d '' file; do
   files+=("$file")
@@ -62,14 +47,15 @@ done < <(find "$SOURCE_DIR" -maxdepth 1 -type f \( \
   \) -print0)
 
 if [ "${#files[@]}" -eq 0 ]; then
-  echo "No supported photo or video files found in $SOURCE_DIR"
+  echo "No supported photo or video files found."
   read -r -p "Press Return to close..."
   exit 0
 fi
 
 echo "Found ${#files[@]} media files."
-echo "Files will be committed in groups of $BATCH_SIZE and pushed together."
-echo "Nothing will be deleted from your Downloads folder."
+echo "They will be uploaded in batches of $BATCH_SIZE directly to GitHub."
+echo "Files over 50 MB will be skipped."
+echo "No local repository clone or local media copy will be created."
 echo ""
 read -r -p "Start uploading to CASA Inspiration? (y/N): " answer
 case "$answer" in
@@ -79,9 +65,18 @@ esac
 
 uploaded=0
 skipped=0
-pending=0
-batch=0
+batch_count=0
+tree_entries='[]'
+batch_files=()
 total="${#files[@]}"
+
+get_remote_names() {
+  local dir="$1"
+  gh api --paginate "repos/$REPO/contents/$dir?ref=main" --jq '.[].name' 2>/dev/null || true
+}
+
+remote_images="$(get_remote_names inspiration-media)"
+remote_videos="$(get_remote_names inspiration-videos)"
 
 for file in "${files[@]}"; do
   name="$(basename "$file")"
@@ -89,70 +84,68 @@ for file in "${files[@]}"; do
   lower_ext="$(printf '%s' "$ext" | tr '[:upper:]' '[:lower:]')"
 
   case "$lower_ext" in
-    jpg|jpeg|png|webp|gif|avif) target_dir="inspiration-media" ;;
-    mp4|mov|webm|ogg) target_dir="inspiration-videos" ;;
+    jpg|jpeg|png|webp|gif|avif) target_dir="inspiration-media"; remote_names="$remote_images" ;;
+    mp4|mov|webm|ogg) target_dir="inspiration-videos"; remote_names="$remote_videos" ;;
     *) continue ;;
   esac
 
   size=$(stat -f%z "$file")
-  if [ "$size" -gt 100000000 ]; then
-    echo "SKIP (>100 MB GitHub file limit): $name"
+  if [ "$size" -gt "$MAX_BYTES" ]; then
+    echo "SKIP (>50 MB): $name"
     skipped=$((skipped + 1))
     continue
   fi
 
-  destination="$REPO_DIR/$target_dir/$name"
-
-  if [ -f "$destination" ]; then
-    if cmp -s "$file" "$destination"; then
-      echo "Already uploaded, skipping: $name"
-      skipped=$((skipped + 1))
-      continue
-    fi
-    checksum="$(shasum -a 256 "$file" | awk '{print substr($1,1,8)}')"
-    stem="${name%.*}"
-    destination="$REPO_DIR/$target_dir/${stem}_${checksum}.$ext"
-    if [ -f "$destination" ] && cmp -s "$file" "$destination"; then
-      echo "Already uploaded, skipping: $(basename "$destination")"
-      skipped=$((skipped + 1))
-      continue
-    fi
+  if printf '%s\n' "$remote_names" | grep -Fqx -- "$name"; then
+    echo "Already exists on GitHub, skipping: $name"
+    skipped=$((skipped + 1))
+    continue
   fi
 
-  cp "$file" "$destination"
-  git -C "$REPO_DIR" add -- "$target_dir/$(basename "$destination")"
+  echo "Preparing upload: $name"
+  encoded="$(base64 < "$file" | tr -d '\r\n')"
+  blob_payload="$(jq -n --arg content "$encoded" '{content:$content,encoding:"base64"}')"
+  blob_sha="$(printf '%s' "$blob_payload" | gh api --input - "repos/$REPO/git/blobs" --jq .sha)"
+  tree_entries="$(jq --arg path "$target_dir/$name" --arg sha "$blob_sha" '. + [{path:$path,mode:"100644",type:"blob",sha:$sha}]' <<< "$tree_entries")"
+  batch_files+=("$name")
+  batch_count=$((batch_count + 1))
   uploaded=$((uploaded + 1))
-  pending=$((pending + 1))
-  batch=$((batch + 1))
-  echo "[$uploaded/$total] Added: $target_dir/$(basename "$destination")"
+  echo "[$uploaded/$total] Ready: $name"
 
-  if [ "$batch" -eq "$BATCH_SIZE" ]; then
-    git -C "$REPO_DIR" commit -m "Add CASA inspiration media batch"
-    batch=0
-    pending=0
-    echo "--- Batch committed ---"
+  if [ "$batch_count" -eq "$BATCH_SIZE" ]; then
+    echo "Creating GitHub commit for batch of $batch_count..."
+    parent_sha="$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)"
+    base_tree="$(gh api "repos/$REPO/git/commits/$parent_sha" --jq .tree.sha)"
+    tree_payload="$(jq -n --arg base_tree "$base_tree" --argjson tree "$tree_entries" '{base_tree:$base_tree,tree:$tree}')"
+    tree_sha="$(printf '%s' "$tree_payload" | gh api --input - "repos/$REPO/git/trees" --jq .sha)"
+    commit_payload="$(jq -n --arg message "Add CASA inspiration media batch" --arg tree "$tree_sha" --arg parent "$parent_sha" '{message:$message,tree:$tree,parents:[$parent]}')"
+    commit_sha="$(printf '%s' "$commit_payload" | gh api --input - "repos/$REPO/git/commits" --jq .sha)"
+    gh api --method PATCH "repos/$REPO/git/refs/heads/main" -f sha="$commit_sha" -F force=false >/dev/null
+    echo "Batch committed and pushed: ${batch_files[*]}"
+    tree_entries='[]'
+    batch_files=()
+    batch_count=0
+    sleep 2
   fi
 done
 
-if [ "$batch" -gt 0 ]; then
-  git -C "$REPO_DIR" commit -m "Add CASA inspiration media batch"
-fi
-
-if [ "$uploaded" -gt 0 ]; then
-  echo ""
-  echo "Pushing media to GitHub..."
-  git -C "$REPO_DIR" push origin main
-  echo ""
-  echo "SUCCESS: $uploaded file(s) uploaded."
-  echo "GitHub Actions will now number files, generate video thumbnails,"
-  echo "refresh manifests, and run AI categorization."
-else
-  echo "No new files needed uploading."
+if [ "$batch_count" -gt 0 ]; then
+  echo "Creating GitHub commit for final batch of $batch_count..."
+  parent_sha="$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)"
+  base_tree="$(gh api "repos/$REPO/git/commits/$parent_sha" --jq .tree.sha)"
+  tree_payload="$(jq -n --arg base_tree "$base_tree" --argjson tree "$tree_entries" '{base_tree:$base_tree,tree:$tree}')"
+  tree_sha="$(printf '%s' "$tree_payload" | gh api --input - "repos/$REPO/git/trees" --jq .sha)"
+  commit_payload="$(jq -n --arg message "Add CASA inspiration media batch" --arg tree "$tree_sha" --arg parent "$parent_sha" '{message:$message,tree:$tree,parents:[$parent]}')"
+  commit_sha="$(printf '%s' "$commit_payload" | gh api --input - "repos/$REPO/git/commits" --jq .sha)"
+  gh api --method PATCH "repos/$REPO/git/refs/heads/main" -f sha="$commit_sha" -F force=false >/dev/null
+  echo "Final batch committed and pushed: ${batch_files[*]}"
 fi
 
 echo ""
+echo "Upload complete. New files uploaded: $uploaded"
 echo "Skipped: $skipped"
-echo "Source files remain safely in Downloads/casawebdata."
+echo "Original files remain in $SOURCE_DIR."
+echo "GitHub Actions will handle numbering, manifests, thumbnails and AI categorization."
 echo "Website: https://varmoraj.github.io/Casa/inspiration.html"
 echo ""
 read -r -p "Press Return to close..."
