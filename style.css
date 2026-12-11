@@ -393,16 +393,27 @@ nav.collection-float-nav.is-hidden{transform:translate(-50%,12px)!important}
 }
 
 
-/* Subtle source/file/category label shown only inside image zoom viewers */
-.lightbox-meta,.inspiration-lightbox .lightbox-meta{
- position:absolute;top:18px;left:18px;z-index:3;
- max-width:calc(100vw - 36px);padding:7px 10px;
+/* Zoom metadata stays attached to the actual image bounds (portrait and landscape). */
+.lightbox-image-frame{
+ position:relative;display:inline-flex;align-items:center;justify-content:center;
+ max-width:82vw;max-height:82vh;line-height:0;flex:0 1 auto;
+}
+.lightbox-image-frame img{display:block;max-width:82vw;max-height:82vh;width:auto;height:auto;object-fit:contain}
+.inspiration-lightbox .lightbox-image-frame{max-width:90vw;max-height:88vh}
+.inspiration-lightbox .lightbox-image-frame img{max-width:90vw;max-height:88vh}
+.lightbox-meta{
+ position:absolute;top:12px;left:12px;z-index:3;
+ max-width:calc(100% - 24px);padding:6px 9px;
  border:1px solid rgba(255,255,255,.2);border-radius:5px;
- background:rgba(20,20,18,.48);color:rgba(255,255,255,.9);
- font:500 10px/1.45 "DM Sans",sans-serif;letter-spacing:.035em;
+ background:rgba(20,20,18,.48);color:rgba(255,255,255,.92);
+ font:500 10px/1.45 "DM Sans",sans-serif;letter-spacing:.025em;
  overflow-wrap:anywhere;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
- pointer-events:none;
+ pointer-events:none;white-space:normal;
 }
 @media(max-width:760px){
- .lightbox-meta,.inspiration-lightbox .lightbox-meta{top:12px;left:12px;max-width:calc(100vw - 24px);font-size:9px;padding:6px 8px}
+ .lightbox-image-frame{max-width:92vw;max-height:80vh}
+ .lightbox-image-frame img{max-width:92vw;max-height:80vh}
+ .inspiration-lightbox .lightbox-image-frame{max-width:92vw;max-height:80vh}
+ .inspiration-lightbox .lightbox-image-frame img{max-width:92vw;max-height:80vh}
+ .lightbox-meta{top:9px;left:9px;max-width:calc(100% - 18px);font-size:9px;padding:5px 7px}
 }
