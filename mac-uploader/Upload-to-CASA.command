@@ -26,7 +26,7 @@ if [ ! -d "$SOURCE_DIR" ]; then
   exit 1
 fi
 
-for cmd in gh jq base64; do
+for cmd in gh jq base64 shasum awk grep; do
   if ! command -v "$cmd" >/dev/null 2>&1; then
     echo "Required command not found: $cmd"
     read -r -p "Press Return to close..."
@@ -56,6 +56,9 @@ fi
 
 echo "Found ${#files[@]} media files."
 echo "They will be uploaded in batches of $BATCH_SIZE directly to GitHub."
+echo "Duplicate detection uses content SHA, not filenames."
+echo "Exact same content is skipped even if its filename changes."
+echo "Same filename with different content is uploaded under a safe new name."
 echo "Files over 50 MB will be skipped."
 echo "No local repository clone, folder, or duplicate media copy will be created."
 echo "The uploader only reads source files and sends them directly to GitHub."
@@ -73,13 +76,15 @@ tree_entries='[]'
 batch_files=()
 total="${#files[@]}"
 
-get_remote_names() {
+get_remote_files() {
   local dir="$1"
-  gh api --paginate "repos/$REPO/contents/$dir?ref=main" --jq '.[].name' 2>/dev/null || true
+  gh api --paginate "repos/$REPO/contents/$dir?ref=main" --jq '.[] | [.name,.sha] | @tsv' 2>/dev/null || true
 }
 
-remote_images="$(get_remote_names inspiration-media)"
-remote_videos="$(get_remote_names inspiration-videos)"
+remote_images="$(get_remote_files inspiration-media)"
+remote_videos="$(get_remote_files inspiration-videos)"
+remote_names="$(printf '%s\n%s\n' "$remote_images" "$remote_videos" | awk -F '\t' 'NF >= 2 {print $1}')"
+remote_hashes="$(printf '%s\n%s\n' "$remote_images" "$remote_videos" | awk -F '\t' 'NF >= 2 {print $2}')"
 
 for file in "${files[@]}"; do
   name="$(basename "$file")"
@@ -87,8 +92,8 @@ for file in "${files[@]}"; do
   lower_ext="$(printf '%s' "$ext" | tr '[:upper:]' '[:lower:]')"
 
   case "$lower_ext" in
-    jpg|jpeg|png|webp|gif|avif) target_dir="inspiration-media"; remote_names="$remote_images" ;;
-    mp4|mov|webm|ogg) target_dir="inspiration-videos"; remote_names="$remote_videos" ;;
+    jpg|jpeg|png|webp|gif|avif) target_dir="inspiration-media" ;;
+    mp4|mov|webm|ogg) target_dir="inspiration-videos" ;;
     *) continue ;;
   esac
 
@@ -99,10 +104,27 @@ for file in "${files[@]}"; do
     continue
   fi
 
-  if printf '%s\n' "$remote_names" | grep -Fqx -- "$name"; then
-    echo "Already exists on GitHub, skipping: $name"
+  # GitHub blob SHA fingerprints file content, independently of filename.
+  local_blob_sha="$( { printf 'blob %s\0' "$size"; cat "$file"; } | shasum -a 1 | awk '{print $1}')"
+  if printf '%s\n' "$remote_hashes" | grep -Fqx -- "$local_blob_sha"; then
+    echo "Exact duplicate content already exists on GitHub, skipping: $name"
     skipped=$((skipped + 1))
     continue
+  fi
+
+  # Same filename with different content: preserve both using a free filename.
+  original_name="$name"
+  suffix=2
+  while printf '%s\n' "$remote_names" | grep -Fqx -- "$name"; do
+    if [[ "$original_name" == *.* ]]; then
+      name="\${original_name%.*}_upload\${suffix}.\${original_name##*.}"
+    else
+      name="\${original_name}_upload\${suffix}"
+    fi
+    suffix=$((suffix + 1))
+  done
+  if [ "$name" != "$original_name" ]; then
+    echo "Filename already used for different content; uploading as: $name"
   fi
 
   echo "Preparing upload: $name"
@@ -113,6 +135,8 @@ for file in "${files[@]}"; do
   batch_files+=("$name")
   batch_count=$((batch_count + 1))
   uploaded=$((uploaded + 1))
+  remote_names="$(printf '%s\n%s' "$remote_names" "$name")"
+  remote_hashes="$(printf '%s\n%s' "$remote_hashes" "$local_blob_sha")"
   echo "[$uploaded/$total] Ready: $name"
 
   if [ "$batch_count" -eq "$BATCH_SIZE" ]; then
