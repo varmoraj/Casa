@@ -300,3 +300,45 @@ footer .logo:hover{letter-spacing:.02em}
 .inspiration-switch-link:hover,.inspiration-switch-link.is-active{color:#25251f;font-weight:700}
 .inspiration-switch>span{width:1px;height:15px;background:var(--line)}
 .inspiration-gallery-section,.inspiration-videos{scroll-margin-top:24px}
+
+
+/* Fix: keep the Inspiration floating capsule compact and horizontal on phones */
+.inspiration-float-nav{
+ position:fixed!important;
+ left:50%!important;
+ right:auto!important;
+ top:auto!important;
+ bottom:22px!important;
+ width:max-content!important;
+ max-width:calc(100vw - 28px)!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:nowrap!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:15px!important;
+ padding:10px 16px!important;
+ border-radius:999px!important;
+ writing-mode:horizontal-tb!important;
+ transform:translateX(-50%)!important;
+}
+.inspiration-float-nav a{
+ display:inline-flex!important;
+ flex:0 0 auto!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:auto!important;
+ height:auto!important;
+ min-height:0!important;
+ writing-mode:horizontal-tb!important;
+ white-space:nowrap!important;
+}
+.inspiration-float-nav>span{flex:0 0 1px!important;width:1px!important;height:16px!important}
+.inspiration-float-nav.is-hidden{transform:translate(-50%,12px)!important}
+@media(max-width:760px){
+ .inspiration-float-nav{bottom:14px!important;gap:16px!important;padding:10px 17px!important}
+}
