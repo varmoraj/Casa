@@ -18,7 +18,7 @@ function showInspirationImage(index){
  if(!lightboxItems.length)return;
  lightboxIndex=(index+lightboxItems.length)%lightboxItems.length;
  const file=lightboxItems[lightboxIndex],cats=imageCategories[file.name]?.categories||[];
- const serial=(file.name.match(/^([0-9]{3})\\s+/)||[])[1]||String(inspirationImages.indexOf(file)+1).padStart(3,"0");
+ const serial=(file.name.match(/^([0-9]{3})\s+/)||[])[1]||String(inspirationImages.indexOf(file)+1).padStart(3,"0");
  lightboxImg.src=file.download_url;lightboxImg.alt=file.name;
  lightboxMeta.textContent="CASA INSPIRATION · "+serial+" · "+file.name+" · "+(cats[0]||"Uncategorized");
  lightbox.classList.add("open");document.body.style.overflow="hidden";
