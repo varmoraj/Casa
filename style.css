@@ -432,3 +432,14 @@ nav.collection-float-nav.is-hidden{transform:translate(-50%,12px)!important}
 .header-location:hover{color:var(--accent);transform:translateY(-2px)}
 .header-location svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:760px){.header-location{width:30px;height:30px;margin-right:10px}}
+
+/* CASA image lightbox navigation: desktop arrows + mobile swipe */
+.lightbox-image-frame{touch-action:pan-y}
+.lightbox .prev,.lightbox .next{z-index:3;width:48px;height:64px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.25);border-radius:3px;background:rgba(20,20,18,.35);font-size:30px}
+.lightbox .prev{left:18px}.lightbox .next{right:18px}
+.inspiration-lightbox .lightbox-close,.inspiration-lightbox .lightbox-prev,.inspiration-lightbox .lightbox-next{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.22);border-radius:3px;background:rgba(20,20,18,.35);color:#fff;cursor:pointer}
+.inspiration-lightbox .lightbox-close{top:15px;right:25px;width:44px;height:44px;font-size:32px}
+.inspiration-lightbox .lightbox-prev,.inspiration-lightbox .lightbox-next{top:50%;transform:translateY(-50%);width:48px;height:64px;font-size:29px}
+.inspiration-lightbox .lightbox-prev{left:18px}.inspiration-lightbox .lightbox-next{right:18px}
+.inspiration-lightbox button:hover,.lightbox button:hover{background:rgba(167,124,85,.55);color:#fff}
+@media(max-width:760px){.lightbox .prev,.lightbox .next,.inspiration-lightbox .lightbox-prev,.inspiration-lightbox .lightbox-next{width:40px;height:54px;font-size:25px;background:rgba(20,20,18,.52)}.lightbox .prev,.inspiration-lightbox .lightbox-prev{left:7px}.lightbox .next,.inspiration-lightbox .lightbox-next{right:7px}.inspiration-lightbox .lightbox-close{top:10px;right:10px;width:40px;height:40px}}
