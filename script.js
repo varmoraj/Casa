@@ -47,6 +47,9 @@ function openImage(i){current=i;boxImg.src=images[i].download_url;boxImg.alt=ima
 function closeImage(){box.classList.remove("open");document.body.style.overflow="";}
 function moveImage(d){openImage((current+d+images.length)%images.length);}
 box.querySelector(".close").addEventListener("click",closeImage);box.querySelector(".prev").addEventListener("click",()=>moveImage(-1));box.querySelector(".next").addEventListener("click",()=>moveImage(1));box.addEventListener("click",e=>{if(e.target===box)closeImage();});
+let collectionTouchX=0,collectionTouchY=0;
+box.addEventListener("touchstart",e=>{if(!box.classList.contains("open"))return;collectionTouchX=e.changedTouches[0].clientX;collectionTouchY=e.changedTouches[0].clientY;},{passive:true});
+box.addEventListener("touchend",e=>{if(!box.classList.contains("open"))return;const dx=e.changedTouches[0].clientX-collectionTouchX,dy=e.changedTouches[0].clientY-collectionTouchY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)moveImage(dx<0?1:-1);},{passive:true});
 document.addEventListener("keydown",e=>{if(!box.classList.contains("open"))return;if(e.key==="Escape")closeImage();if(e.key==="ArrowLeft")moveImage(-1);if(e.key==="ArrowRight")moveImage(1);});
 const menu=document.querySelector(".menu"),nav=document.querySelector("nav");menu.addEventListener("click",()=>nav.classList.toggle("open"));nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
 loadGallery();
