@@ -83,7 +83,15 @@ function renderInspirationImages(){
  const visible=activeCategory==="ALL"?inspirationImages:inspirationImages.filter(file=>(imageCategories[file.name]?.categories||[]).includes(activeCategory));
  count.textContent=visible.length+" DESIGN REFERENCES";
  if(!visible.length){gallery.innerHTML='<p class="inspiration-empty">No images in this category yet.</p>';return;}
- visible.forEach(file=>{const button=document.createElement("button");button.type="button";button.className="inspiration-card";const serial=document.createElement("span");serial.className="media-serial";serial.textContent=(file.name.match(/^([0-9]{3}) /)||[])[1]||String(inspirationImages.indexOf(file)+1).padStart(3,"0");const img=document.createElement("img");img.src=file.download_url;img.alt=file.name.replace(/[-_]/g," ").replace(/\.[^.]+$/,"");img.loading="lazy";img.decoding="async";button.append(serial,img);button.addEventListener("click",()=>{lightboxItems=visible;showInspirationImage(lightboxItems.indexOf(file));;gallery.appendChild(button);});
+ visible.forEach(file=>{
+  const button=document.createElement("button");button.type="button";button.className="inspiration-card";
+  const serial=document.createElement("span");serial.className="media-serial";
+  serial.textContent=(file.name.match(/^([0-9]{3}) /)||[])[1]||String(inspirationImages.indexOf(file)+1).padStart(3,"0");
+  const img=document.createElement("img");img.src=file.download_url;img.alt=file.name.replace(/[-_]/g," ").replace(/\.[^.]+$/,"");img.loading="lazy";img.decoding="async";
+  button.append(serial,img);
+  button.addEventListener("click",()=>{lightboxItems=visible;showInspirationImage(lightboxItems.indexOf(file));});
+  gallery.appendChild(button);
+ });
 }
 function renderInspirationVideos(){
  const grid=document.querySelector("#inspiration-video-grid"),counter=document.querySelector("#inspiration-video-count");grid.replaceChildren();
