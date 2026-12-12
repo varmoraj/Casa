@@ -11,9 +11,26 @@ const categoryLabels=["ALL","Beds","Sofas","Tables","Chairs","Wardrobes","TV Uni
 const lightbox=document.querySelector("#inspiration-lightbox");
 const lightboxImg=lightbox.querySelector("img");
 const lightboxMeta=lightbox.querySelector(".lightbox-meta");
-lightbox.querySelector("button").addEventListener("click",()=>lightbox.classList.remove("open"));
-lightbox.addEventListener("click",event=>{if(event.target===lightbox)lightbox.classList.remove("open");});
-document.addEventListener("keydown",event=>{if(event.key==="Escape")lightbox.classList.remove("open");});
+const lightboxPrev=lightbox.querySelector(".lightbox-prev"),lightboxNext=lightbox.querySelector(".lightbox-next");
+let lightboxItems=[],lightboxIndex=0,touchStartX=0,touchStartY=0;
+function closeInspirationLightbox(){lightbox.classList.remove("open");document.body.style.overflow="";}
+function showInspirationImage(index){
+ if(!lightboxItems.length)return;
+ lightboxIndex=(index+lightboxItems.length)%lightboxItems.length;
+ const file=lightboxItems[lightboxIndex],cats=imageCategories[file.name]?.categories||[];
+ const serial=(file.name.match(/^([0-9]{3})\\s+/)||[])[1]||String(inspirationImages.indexOf(file)+1).padStart(3,"0");
+ lightboxImg.src=file.download_url;lightboxImg.alt=file.name;
+ lightboxMeta.textContent="CASA INSPIRATION · "+serial+" · "+file.name+" · "+(cats[0]||"Uncategorized");
+ lightbox.classList.add("open");document.body.style.overflow="hidden";
+}
+function moveInspirationImage(direction){showInspirationImage(lightboxIndex+direction);}
+lightbox.querySelector(".lightbox-close").addEventListener("click",closeInspirationLightbox);
+lightboxPrev.addEventListener("click",()=>moveInspirationImage(-1));
+lightboxNext.addEventListener("click",()=>moveInspirationImage(1));
+lightbox.addEventListener("click",event=>{if(event.target===lightbox)closeInspirationLightbox();});
+lightbox.addEventListener("touchstart",event=>{if(!lightbox.classList.contains("open"))return;touchStartX=event.changedTouches[0].clientX;touchStartY=event.changedTouches[0].clientY;},{passive:true});
+lightbox.addEventListener("touchend",event=>{if(!lightbox.classList.contains("open"))return;const dx=event.changedTouches[0].clientX-touchStartX,dy=event.changedTouches[0].clientY-touchStartY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)moveInspirationImage(dx<0?1:-1);},{passive:true});
+document.addEventListener("keydown",event=>{if(!lightbox.classList.contains("open"))return;if(event.key==="Escape")closeInspirationLightbox();if(event.key==="ArrowLeft")moveInspirationImage(-1);if(event.key==="ArrowRight")moveInspirationImage(1);});
 function setupInspirationFloatingNav(){
  const floating=document.querySelector(".inspiration-float-nav");
  const sections=[document.querySelector("#inspiration-images"),document.querySelector("#inspiration-videos")];
@@ -66,7 +83,7 @@ function renderInspirationImages(){
  const visible=activeCategory==="ALL"?inspirationImages:inspirationImages.filter(file=>(imageCategories[file.name]?.categories||[]).includes(activeCategory));
  count.textContent=visible.length+" DESIGN REFERENCES";
  if(!visible.length){gallery.innerHTML='<p class="inspiration-empty">No images in this category yet.</p>';return;}
- visible.forEach(file=>{const button=document.createElement("button");button.type="button";button.className="inspiration-card";const serial=document.createElement("span");serial.className="media-serial";serial.textContent=(file.name.match(/^([0-9]{3}) /)||[])[1]||String(inspirationImages.indexOf(file)+1).padStart(3,"0");const img=document.createElement("img");img.src=file.download_url;img.alt=file.name.replace(/[-_]/g," ").replace(/\.[^.]+$/,"");img.loading="lazy";img.decoding="async";button.append(serial,img);button.addEventListener("click",()=>{lightboxImg.src=file.download_url;lightboxImg.alt=img.alt;const cats=imageCategories[file.name]?.categories||[];const serial=(file.name.match(/^([0-9]{3})\s+/)||[])[1]||String(inspirationImages.indexOf(file)+1).padStart(3,"0");lightboxMeta.textContent="CASA INSPIRATION · "+serial+" · "+file.name+" · "+(cats[0]||"Uncategorized");lightbox.classList.add("open");});gallery.appendChild(button);});
+ visible.forEach(file=>{const button=document.createElement("button");button.type="button";button.className="inspiration-card";const serial=document.createElement("span");serial.className="media-serial";serial.textContent=(file.name.match(/^([0-9]{3}) /)||[])[1]||String(inspirationImages.indexOf(file)+1).padStart(3,"0");const img=document.createElement("img");img.src=file.download_url;img.alt=file.name.replace(/[-_]/g," ").replace(/\.[^.]+$/,"");img.loading="lazy";img.decoding="async";button.append(serial,img);button.addEventListener("click",()=>{lightboxItems=visible;showInspirationImage(lightboxItems.indexOf(file));;gallery.appendChild(button);});
 }
 function renderInspirationVideos(){
  const grid=document.querySelector("#inspiration-video-grid"),counter=document.querySelector("#inspiration-video-count");grid.replaceChildren();
